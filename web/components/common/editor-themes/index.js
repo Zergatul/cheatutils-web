@@ -1,12 +1,21 @@
 import * as FallbackLoader from '/fallback-loader.js'
 import light from './light.js'
 import dark from './dark.js'
+import highContrastLight from './high-contrast-light.js'
+import highContrastDark from './high-contrast-dark.js'
 import dracula from './dracula.js'
+import oneDark from './one-dark.js'
+import monokai from './monokai.js'
 import githubLight from './github-light.js'
+import nord from './nord.js'
+import tokyoNight from './tokyo-night.js'
 
 const { computed, ref, watch } = await FallbackLoader.vue();
 const monaco = await FallbackLoader.monaco();
-const themes = [light, dark, dracula, githubLight];
+const themes = [
+    light, dark, highContrastLight, highContrastDark,
+    dracula, oneDark, monokai, githubLight, nord, tokyoNight
+];
 const storageKey = 'cheatutils.editorTheme';
 
 for (const { id, base, colors, syntax } of themes) {

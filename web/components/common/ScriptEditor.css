@@ -56,7 +56,7 @@ div.script-editor div.editor-theme-menu {
     bottom: 3.25em;
     right: 1.5em;
     z-index: 6;
-    max-height: calc(100% - 4em);
+    max-height: calc(min(100%, 100dvh) - 4em);
     max-width: calc(100% - 2em);
     overflow: auto;
     box-sizing: border-box;
@@ -74,7 +74,7 @@ div.script-editor div.editor-theme-menu button:hover {
     align-items: center;
     gap: 0.7em;
     width: 100%;
-    padding: 0.55em 0.7em;
+    padding: 0.45em 0.7em;
     cursor: pointer;
     font: 0.9em/1.4 var(--font-body);
     text-align: left;

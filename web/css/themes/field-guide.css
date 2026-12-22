@@ -1,0 +1,528 @@
+/* Field Guide */
+:root[data-theme="field guide"] {
+    color-scheme: light;
+    --forest: #284a3d;
+    --ink: #264334;
+    --rust: #984321;
+    --paper: #f4f0e5;
+    --ivory: #fffdf5;
+    --sage: #e5e8da;
+    --rule: #9cae98;
+    --highlight: #d5dec9;
+    --serif: Georgia, "Times New Roman", serif;
+
+    --font-display: "Segoe UI", system-ui, sans-serif;
+    --font-body: var(--font-display);
+    --page-font-size: 16px;
+    --page-background: var(--paper);
+    --page-text: var(--ink);
+    --link-text: #225570;
+    --focus-color: var(--rust);
+
+    --header-background: var(--forest);
+    --header-text: #faf5e6;
+    --header-focus-color: #e7ce94;
+    --search-radius: 0;
+    --badge-background: #e7ce94;
+    --badge-text: var(--ink);
+
+    --group-gap: clamp(16px, 2vw, 34px);
+    --group-background: transparent;
+    --group-heading: var(--ink);
+    --group-radius: 0;
+    --group-padding: 0;
+    --module-button-gap: 0;
+    --module-button-background: transparent;
+    --module-button-hover: transparent;
+    --module-button-text: var(--ink);
+    --module-button-active: var(--ink);
+    --module-button-local-link: var(--link-text);
+    --module-button-external-link: #69457a;
+    --module-button-danger: #952d22;
+    --module-button-faded-opacity: 0.32;
+    --information-text: #536251;
+
+    --panel-width: 56em;
+    --panel-background: var(--sage);
+    --panel-radius: 0;
+    --panel-padding: 1.25em;
+    --section-gap: 1.25em;
+    --section-border: var(--rule);
+    --section-radius: 2px;
+    --description-text: #354736;
+    --table-border: var(--rule);
+    --identifier-text: #1e5164;
+    --class-name-text: #5e3469;
+    --interface-text: var(--rust);
+    --error-text: #932617;
+    --remove-icon: var(--error-text);
+    --remove-hover: #edc9b4;
+    --input-border: #819276;
+    --input-radius: 2px;
+    --button-background: #365c46;
+    --button-hover: #1f4132;
+    --button-text: var(--ivory);
+    --button-radius: 3px;
+    --suggestion-background: var(--ivory);
+    --suggestion-border: var(--input-border);
+    --suggestion-hover: var(--highlight);
+
+    --toggle-off: #85937e;
+    --toggle-on: #335844;
+    --toggle-thumb: var(--ivory);
+    --toggle-thumb-active: var(--ivory);
+    --hotbar-background: var(--paper);
+    --hotbar-slot-text: var(--ivory);
+    --radio-background: var(--ivory);
+    --radio-disabled: #c8cdbf;
+    --checkbox-background: var(--ivory);
+    --checkbox-border: var(--input-border);
+    --checkbox-border-hover: var(--forest);
+    --checkbox-mark: var(--ivory);
+    --checkbox-disabled: #d2d5c7;
+    --checkbox-disabled-checked: #747e70;
+    --checkbox-radius: 3px;
+
+    --popup-background: var(--ivory);
+    --popup-text: var(--ink);
+    --popup-border: var(--rule);
+    --popup-radius: 3px;
+    --popup-shadow: 0 6px 18px #27382b29;
+    --popup-header-background: var(--sage);
+    --popup-header-text: var(--ink);
+    --notification-background: var(--ivory);
+    --notification-hover: var(--highlight);
+    --notification-details-background: var(--paper);
+    --notification-divider: #c2cbb9;
+    --notification-time: var(--information-text);
+    --dialog-backdrop: #112a2080;
+    --dialog-shadow: 0 12px 42px #12261855;
+    --help-icon-background: var(--forest);
+    --help-icon-text: var(--ivory);
+    --tooltip-background: var(--ivory);
+    --tooltip-text: var(--ink);
+    --tooltip-shadow: var(--popup-shadow);
+
+    --key-background: var(--ivory);
+    --key-border: var(--rule);
+    --key-text: var(--ink);
+    --code-background: var(--ivory);
+    --code-text: var(--ink);
+    --code-method: #185866;
+    --code-class: #59356a;
+    --code-comment: #49683b;
+    --log-time: var(--rust);
+    --log-border: var(--rule);
+}
+
+/* Masthead */
+:root[data-theme="field guide"] div.main-header {
+    min-height: 0;
+    gap: 1em;
+    padding: 0.65em var(--group-gap);
+}
+
+:root[data-theme="field guide"] .main-header > div.title {
+    padding: 0;
+    column-gap: 0.4em;
+    font: italic 1.7em/1.25 var(--serif);
+    letter-spacing: -0.02em;
+}
+
+:root[data-theme="field guide"] .title a:not(:hover) {
+    text-decoration: none;
+}
+
+:root[data-theme="field guide"] .title a:first-child::before {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    width: 1.12em;
+    height: 1.12em;
+    margin: -0.2em 0.32em 0 0;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dac590' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M3 22 17 6M7 17C1 8 11 5 21 2c-1 10-3 17-14 15Zm4-4 6-2m-4 0V7'/></svg>");
+}
+
+:root[data-theme="field guide"] .main-header > div.search > input {
+    max-width: 23em;
+    padding: 0.55em 0.45em 0.55em 2em;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23faf5e6' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><circle cx='10' cy='10' r='6.5'/><path d='m15 15 6 6'/></svg>") 0.2em center / 1.2em no-repeat;
+    border-bottom: 1px solid #e8e5d47a;
+    color: var(--header-text);
+    font-size: 0.95em;
+}
+
+:root[data-theme="field guide"] .search input::placeholder {
+    color: #e2e2d3;
+}
+
+:root[data-theme="field guide"] .main-header > div.search > input:focus {
+    border-color: var(--header-focus-color);
+    box-shadow: 0 1px var(--header-focus-color);
+    outline: none;
+}
+
+:root[data-theme="field guide"] .main-header > div.header-actions {
+    gap: 0;
+    padding-right: 0;
+}
+
+:root[data-theme="field guide"] .header-actions > button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: var(--header-focus-color);
+    filter: none;
+}
+
+:root[data-theme="field guide"] .header-actions > button > span[aria-hidden] {
+    font-size: 0;
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+}
+
+:root[data-theme="field guide"] .theme-toggle > span {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2a10 10 0 1 0 0 20c3 0 1-3 1-5 0-4 9 1 9-7 0-4-5-8-10-8ZM7 12h.4M9 7.5h.4M14 6.5h.4M17.5 10h.4'/></svg>");
+}
+
+:root[data-theme="field guide"] .bell > span[aria-hidden] {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M4 17h16l-2-3V9a6 6 0 0 0-12 0v5Zm6 3q2 3 4 0M12 1v2'/></svg>");
+}
+
+:root[data-theme="field guide"] button.bell > span.notifications-count {
+    right: -2px;
+    bottom: 1px;
+    border-radius: 1em;
+    font-weight: 600;
+    padding: 0 0.4em;
+}
+
+/* Section symbols */
+:root[data-theme="field guide"] [data-group="automation"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2 4 14h7l-1 8 10-12h-7z'/></svg>");
+}
+
+:root[data-theme="field guide"] [data-group="esp"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12Q12-3 22 12 12 27 2 12Z'/><circle cx='12' cy='12' r='3'/></svg>");
+}
+
+:root[data-theme="field guide"] [data-group="hacks"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='9.5'/><path d='m7 17 3-7 7-3-3 7zM10 10l4 4'/></svg>");
+}
+
+:root[data-theme="field guide"] [data-group="visuals"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='5'/><path d='M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4'/></svg>");
+}
+
+:root[data-theme="field guide"] [data-group="scripting"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='m3 21 13-13M6 18l1-7 8-8a4.3 4.3 0 0 1 6 6l-3 3h-4l2 2-3 3z'/></svg>");
+}
+
+:root[data-theme="field guide"] [data-group="utility"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a54e28' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'><path d='M13 6a5 5 0 0 0-1 5L3 19l2 2 9-8a6 6 0 0 0 8-7l-4 4-4-4 4-4q-3-1-5 4Z'/></svg>");
+}
+
+/* Module index */
+:root[data-theme="field guide"] div.modules {
+    grid-template-columns: repeat(var(--columns), minmax(0, 14em));
+    align-items: start;
+    margin: var(--group-gap);
+    counter-reset: group;
+}
+
+:root[data-theme="field guide"] .module-group-header,
+:root[data-theme="field guide"] .module-main[data-module-name]::before {
+    background: var(--icon) left 0.2em / 0.92em no-repeat;
+    border-bottom: 1px solid var(--forest);
+    padding: 0 0 0.45em 1.2em;
+    font: 1.4em/1.3 var(--serif);
+    text-align: left;
+}
+
+:root[data-theme="field guide"] .module-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    counter-increment: group;
+}
+
+:root[data-theme="field guide"] .module-group-header::after {
+    content: counter(group, decimal-leading-zero);
+    font: 12px var(--font-code);
+    color: var(--rust);
+}
+
+:root[data-theme="field guide"] div.module-group > button {
+    position: relative;
+    isolation: isolate;
+    border-radius: 0;
+    border-bottom: 1px dotted var(--rule);
+    cursor: pointer;
+    padding: 0.42em 0.3em;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: 14px/1.4 var(--font-body);
+}
+
+:root[data-theme="field guide"] div.module-group > button.active {
+    font-weight: 600;
+    padding-right: 1.65em;
+}
+
+:root[data-theme="field guide"] .module-group > button.active::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 6px);
+    right: 6px;
+    width: 9px;
+    height: 12px;
+    border-radius: 80% 0;
+    background: #b5512b;
+    transform: rotate(16deg);
+}
+
+/* Sweep the highlight behind the label without moving the text. */
+:root[data-theme="field guide"] .module-group > button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--highlight);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+:root[data-theme="field guide"] div.module-group > button:is(:hover, :focus-visible, :active) {
+    opacity: 1;
+
+    &::before {
+        transform: scaleX(1);
+    }
+
+    &:active::before {
+        background: #c4d2b7;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-theme="field guide"] .module-group > button::before {
+        transition: transform 230ms ease;
+    }
+}
+
+:root[data-theme="field guide"] div.information {
+    margin-top: 1em;
+    padding: 0.5em 0.3em;
+    border-top: 1px solid var(--rule);
+    font: 13px/1.6 var(--font-body);
+    letter-spacing: normal;
+    text-align: left;
+}
+
+/* Settings */
+:root[data-theme="field guide"] div.module-main {
+    box-sizing: border-box;
+    max-width: calc(100% - 2 * var(--group-gap));
+    border-top: 2px solid var(--forest);
+    border-bottom: 1px solid var(--rule);
+}
+
+:root[data-theme="field guide"] .module-main:not(:has(.script-editor, .list-base, .block-list, .entity-list, .scripts-list, .debug-messages)) {
+    flex-grow: 0;
+}
+
+:root[data-theme="field guide"] .module-main[data-module-name]::before {
+    content: attr(data-module-name);
+    font-style: italic;
+    border-bottom-color: var(--rule);
+    margin-bottom: 0.6em;
+    overflow-wrap: anywhere;
+}
+
+:root[data-theme="field guide"] :is(.description, .section-description, .field-description, .input-description, .hint, .description-tooltip) {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+:root[data-theme="field guide"] :is(fieldset, ul.refs, ul.list-base, .debug-messages, .block-list, .entity-list, .scripts-list, .header-panel, .notification-dialog, .description-tooltip) {
+    border-width: 1px;
+}
+
+:root[data-theme="field guide"] legend {
+    color: var(--forest);
+    font-weight: 600;
+}
+
+:root[data-theme="field guide"] :is(.theme-heading, .notifications-header, .notification-dialog-header) {
+    font: italic 1.25em/1.35 var(--serif);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.45em 0.7em;
+}
+
+:root[data-theme="field guide"] .header-panel {
+    right: 0;
+}
+
+:root[data-theme="field guide"] .theme-panel button {
+    font-size: 15px;
+    padding-inline: 1em;
+}
+
+:root[data-theme="field guide"] .theme-panel button[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--rust);
+}
+
+:root[data-theme="field guide"] :is(.notification-message, .notification-dialog-message, .notifications-empty, .notification-dialog pre) {
+    font-size: 14px;
+}
+
+:root[data-theme="field guide"] .notification-time {
+    font-size: 12px;
+}
+
+/* Controls */
+:where(:root[data-theme="field guide"]) div.module-main button:not(:where(.script-editor *)) {
+    padding: 0.4em 0.75em;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+:root[data-theme="field guide"] div.module-main button:disabled:not(.script-editor *) {
+    opacity: 0.55;
+}
+
+:root[data-theme="field guide"] .scripts-list button {
+    min-width: max-content;
+}
+
+:root[data-theme="field guide"] .crystal-aura-targets > li.new {
+    color: var(--button-text);
+}
+
+:root[data-theme="field guide"] div.module-main :is(input[type=text], input[type=number], select, textarea):not(.script-editor *) {
+    box-sizing: border-box;
+    background-color: var(--ivory);
+    color: var(--ink);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    padding: 0.35em 0.45em;
+    font-size: 14px;
+}
+
+:root[data-theme="field guide"] div.module-main input[type=number].w3 {
+    width: clamp(3.5em, 15vw, 4.5em);
+}
+
+:root[data-theme="field guide"] div.switch {
+    --height: 1.1em;
+    --padding: 2px;
+    --delay: 180ms;
+}
+
+:root[data-theme="field guide"] div.switch > label {
+    padding-left: 0.5em;
+}
+
+/* Retain keyboard access while the label paints the switch. */
+:root[data-theme="field guide"] div.switch > div.checkbox {
+    position: relative;
+}
+
+:root[data-theme="field guide"] div.switch > div.checkbox > input[type=checkbox] {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+}
+
+:root[data-theme="field guide"] div.radio input[type=radio] + label::before {
+    top: 0;
+    width: 1em;
+    height: 1em;
+    border: 1px solid var(--input-border);
+}
+
+:root[data-theme="field guide"] div.radio input[type=radio]:checked + label::before {
+    box-shadow: inset 0 0 0 3px var(--ivory);
+}
+
+:root[data-theme="field guide"] .hotbar-slots input:not(:checked) + span {
+    color: var(--ink);
+    background: var(--highlight);
+}
+
+:root[data-theme="field guide"] :is(.switch input:focus-visible + label, input.cb:focus-visible, .module-main button:focus-visible:not(.script-editor *)) {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+:root[data-theme="field guide"] .module-group > button:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: -2px;
+}
+
+@media (max-width: 40rem) {
+    :root[data-theme="field guide"] {
+        --group-gap: 12px;
+    }
+
+    :root[data-theme="field guide"] div.main-header {
+        gap: 0.4em;
+        padding: 0.45em 0.75em 0.8em;
+    }
+
+    :root[data-theme="field guide"] .main-header > div.title {
+        font-size: 1.4em;
+    }
+
+    :root[data-theme="field guide"] .main-header > div.search > input {
+        max-width: none;
+        font-size: 1em;
+    }
+
+    :root[data-theme="field guide"] .header-panel {
+        right: 0.75em;
+    }
+
+    :root[data-theme="field guide"] div.module-main input[type=number].w3 {
+        appearance: textfield;
+        padding-inline: 3px;
+    }
+
+    :root[data-theme="field guide"] input[type=number].w3::-webkit-inner-spin-button {
+        appearance: none;
+    }
+}
+
+@media (min-width: 22rem) and (max-width: 25rem) {
+    :root[data-theme="field guide"] div.modules {
+        --columns: 2;
+    }
+}
+
+@media (max-width: 27rem) {
+    :root[data-theme="field guide"] .module-group-header {
+        font-size: 1.125em;
+    }
+}
+
+@media (pointer: coarse) {
+    :root[data-theme="field guide"] div.module-group > button {
+        min-height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="field guide"] div.switch {
+        --delay: 0s;
+    }
+
+    :root[data-theme="field guide"] div.radio input[type=radio] + label::before,
+    :root[data-theme="field guide"] input[type=checkbox].cb,
+    :root[data-theme="field guide"] input[type=checkbox].cb::after {
+        transition: none;
+    }
+}

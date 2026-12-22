@@ -1,0 +1,559 @@
+/* Phosphor */
+:root[data-theme="phosphor"] {
+    color-scheme: dark;
+    --phosphor: #6affaa;
+    --amber: #ffca75;
+    --line: #286043;
+    --dim: #87bc9f;
+    --well: #04100a;
+    --glow: 0 0 9px #47ff9544;
+    --scanlines: repeating-linear-gradient(transparent 0 2px, #0002 2px 3px);
+
+    --font-system: Consolas, "Liberation Mono", Menlo, monospace;
+    --font-display: var(--font-system);
+    --font-body: var(--font-system);
+    --font-code: var(--font-system);
+    --font-log: var(--font-system);
+    --page-font-size: 15px;
+    --page-background: #06130f;
+    --page-text: #9af9b9;
+    --link-text: #8ae9ee;
+    --focus-color: var(--amber);
+
+    --header-background: #0b2017;
+    --header-text: var(--page-text);
+    --header-focus-color: var(--focus-color);
+    --search-radius: 0;
+    --badge-background: var(--amber);
+    --badge-text: var(--well);
+
+    --group-gap: clamp(10px, 1vw, 16px);
+    --group-background: #081b13;
+    --group-heading: var(--amber);
+    --group-radius: 0;
+    --group-padding: 0 0 0.25em;
+    --module-button-gap: 0;
+    --module-button-background: transparent;
+    --module-button-hover: var(--phosphor);
+    --module-button-text: var(--page-text);
+    --module-button-active: var(--page-text);
+    --module-button-local-link: var(--link-text);
+    --module-button-external-link: #c6baff;
+    --module-button-danger: #ff9189;
+    --module-button-faded-opacity: 0.32;
+    --information-text: var(--dim);
+
+    --panel-width: 62em;
+    --panel-background: var(--group-background);
+    --panel-padding: 1.25em;
+    --panel-radius: 0;
+    --section-gap: 1.25em;
+    --section-border: #397b55;
+    --section-radius: 0;
+    --description-text: #b2dfc1;
+    --table-border: var(--line);
+    --identifier-text: var(--link-text);
+    --class-name-text: var(--amber);
+    --interface-text: #c6baff;
+    --error-text: #ff9189;
+    --remove-icon: var(--error-text);
+    --remove-hover: #551d22;
+    --input-border: #499566;
+    --input-radius: 0;
+    --button-background: #103624;
+    --button-hover: #205a3d;
+    --button-text: var(--page-text);
+    --button-radius: 0;
+    --suggestion-background: var(--well);
+    --suggestion-border: var(--section-border);
+    --suggestion-hover: var(--button-hover);
+
+    --toggle-off: var(--button-background);
+    --toggle-on: var(--amber);
+    --toggle-thumb: var(--page-text);
+    --toggle-thumb-active: var(--well);
+    --hotbar-background: var(--well);
+    --hotbar-slot-text: var(--page-text);
+    --radio-background: var(--well);
+    --radio-disabled: var(--line);
+    --checkbox-background: var(--well);
+    --checkbox-border: var(--input-border);
+    --checkbox-border-hover: var(--phosphor);
+    --checkbox-mark: var(--well);
+    --checkbox-disabled: var(--line);
+    --checkbox-disabled-checked: var(--dim);
+    --checkbox-radius: 0;
+
+    --popup-background: #0b2118;
+    --popup-text: var(--page-text);
+    --popup-border: var(--section-border);
+    --popup-radius: 0;
+    --popup-shadow: 0 6px 24px #000a;
+    --popup-header-background: var(--button-background);
+    --popup-header-text: var(--amber);
+    --notification-background: var(--popup-background);
+    --notification-hover: var(--button-hover);
+    --notification-details-background: var(--well);
+    --notification-divider: var(--line);
+    --notification-time: var(--dim);
+    --dialog-backdrop: #010d09b3;
+    --dialog-shadow: var(--popup-shadow);
+    --help-icon-background: var(--amber);
+    --help-icon-text: var(--well);
+    --tooltip-background: var(--well);
+    --tooltip-text: var(--page-text);
+    --tooltip-shadow: var(--popup-shadow);
+
+    --key-background: var(--well);
+    --key-border: var(--input-border);
+    --key-text: var(--amber);
+    --code-background: var(--well);
+    --code-text: var(--page-text);
+    --code-method: var(--link-text);
+    --code-class: var(--amber);
+    --code-comment: var(--dim);
+    --log-time: var(--amber);
+    --log-border: var(--line);
+    --editor-background: var(--well);
+}
+
+/* Keep the scanlines behind the content, including the script editor. */
+:root[data-theme="phosphor"] :is(body, .main-header, .module-group, .module-main) {
+    background-image: var(--scanlines);
+}
+
+/* Header */
+:root[data-theme="phosphor"] div.main-header {
+    padding: 0.55em 1em;
+    gap: 0.75em;
+    min-height: 0;
+    border-bottom: 1px solid var(--line);
+}
+
+:root[data-theme="phosphor"] .main-header > div.title {
+    padding: 0;
+    column-gap: 0.5em;
+    text-transform: uppercase;
+    text-shadow: var(--glow);
+    letter-spacing: 0.06em;
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+:root[data-theme="phosphor"] .title a:first-child::before {
+    content: ">_";
+    margin-right: 0.55em;
+    letter-spacing: 0;
+    color: var(--phosphor);
+}
+
+:root[data-theme="phosphor"] .title a:not(:hover) {
+    text-decoration: none;
+}
+
+:root[data-theme="phosphor"] .main-header > div.search > input {
+    background: var(--well) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239af9b9' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><circle cx='10' cy='10' r='7'/><path d='m15 15 6 6'/></svg>") 0.7em center / 1.1em no-repeat;
+    border: 1px solid var(--section-border);
+    color: var(--page-text);
+    caret-color: var(--phosphor);
+    font-size: 1em;
+    padding: 0.55em 0.75em 0.55em 2.45em;
+    max-width: 26em;
+}
+
+:root[data-theme="phosphor"] .search input::placeholder {
+    color: var(--dim);
+}
+
+:root[data-theme="phosphor"] .main-header > div.header-actions {
+    gap: 0;
+    padding: 0;
+}
+
+:root[data-theme="phosphor"] .header-actions > button > span[aria-hidden] {
+    font-size: 0;
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+}
+
+:root[data-theme="phosphor"] .theme-toggle > span {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><path d='M12 2a10 10 0 1 0 0 20c3 0 1-3 1-5 0-4 9 1 9-7 0-4-5-8-10-8ZM7 12h.4M9 7.5h.4M14 6.5h.4M17.5 10h.4'/></svg>");
+}
+
+:root[data-theme="phosphor"] .bell > span[aria-hidden] {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><path d='M4 17h16l-2-3V9a6 6 0 0 0-12 0v5Zm6 3q2 3 4 0M12 1v2'/></svg>");
+}
+
+:root[data-theme="phosphor"] .header-actions > button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: var(--amber);
+    background: var(--button-background);
+    filter: none;
+}
+
+:root[data-theme="phosphor"] button.bell > span.notifications-count {
+    right: 0;
+    bottom: 1px;
+    font-weight: bold;
+    border-radius: 0;
+}
+
+/* Section icons */
+:root[data-theme="phosphor"] [data-group="automation"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><path d='M14 2 4 14h7l-1 8 10-12h-7z'/></svg>");
+}
+
+:root[data-theme="phosphor"] [data-group="esp"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><path d='M2 12Q12-3 22 12 12 27 2 12Z'/><circle cx='12' cy='12' r='3'/></svg>");
+}
+
+:root[data-theme="phosphor"] [data-group="hacks"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><path d='M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M7 12h10m-5-5v10'/></svg>");
+}
+
+:root[data-theme="phosphor"] [data-group="visuals"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><circle cx='12' cy='12' r='5'/><path d='M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4'/></svg>");
+}
+
+:root[data-theme="phosphor"] [data-group="scripting"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><path d='m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16'/></svg>");
+}
+
+:root[data-theme="phosphor"] [data-group="utility"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffca75' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='round'><path d='M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9'/><circle cx='8' cy='6' r='2'/><circle cx='16' cy='12' r='2'/><circle cx='10' cy='18' r='2'/></svg>");
+}
+
+/* Module browser */
+:root[data-theme="phosphor"] div.modules {
+    grid-template-columns: repeat(var(--columns), minmax(0, 15em));
+    align-items: start;
+    margin: var(--group-gap);
+    counter-reset: group;
+}
+
+:root[data-theme="phosphor"] :is(.module-group, .module-main) {
+    border: 1px solid var(--line);
+}
+
+:root[data-theme="phosphor"] .module-group-header,
+:root[data-theme="phosphor"] .module-main[data-module-name]::before {
+    background: var(--icon) 0.65em center / 1.25em no-repeat;
+    padding: 0.75em 0.8em 0.75em 2.45em;
+    border-bottom: 1px dashed var(--line);
+    color: var(--amber);
+    text-transform: uppercase;
+    text-align: left;
+    letter-spacing: 0.07em;
+    font-size: 1em;
+    text-shadow: 0 0 8px #ffad3b33;
+}
+
+:root[data-theme="phosphor"] .module-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    counter-increment: group;
+    margin-bottom: 0.25em;
+}
+
+:root[data-theme="phosphor"] .module-group-header::after {
+    content: counter(group, decimal-leading-zero);
+    font-size: 0.8em;
+}
+
+:root[data-theme="phosphor"] div.module-group > button {
+    position: relative;
+    cursor: pointer;
+    padding: 0.35em 0.6em 0.35em 1.3em;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: 14px/1.35 var(--font-display);
+    text-shadow: var(--glow);
+}
+
+:root[data-theme="phosphor"] .module-group > button::before,
+:root[data-theme="phosphor"] .module-group > button.active::after {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+}
+
+:root[data-theme="phosphor"] .module-group > button::before {
+    content: ">";
+    left: 0.4em;
+    opacity: 0;
+}
+
+:root[data-theme="phosphor"] div.module-group > button.active {
+    padding-right: 2.25em;
+}
+
+:root[data-theme="phosphor"] .module-group > button.active::after {
+    content: "[+]";
+    right: 0.4em;
+    color: var(--amber);
+}
+
+:root[data-theme="phosphor"] div.module-group > button:is(:hover, :focus-visible, :active) {
+    color: var(--well);
+    background: var(--phosphor);
+    box-shadow: 0 0 10px #47ff9533;
+    text-shadow: none;
+    opacity: 1;
+
+    &::before {
+        opacity: 1;
+    }
+
+    &::after {
+        color: inherit;
+    }
+}
+
+:root[data-theme="phosphor"] div.module-group > button:active {
+    background-color: var(--amber);
+}
+
+:root[data-theme="phosphor"] div.information {
+    border-top: 1px dashed var(--line);
+    margin-top: 0.25em;
+    padding: 0.7em 0.8em 0.45em;
+    font: 13px/1.5 var(--font-code);
+    text-align: left;
+    letter-spacing: normal;
+}
+
+/* Settings */
+:root[data-theme="phosphor"] div.module-main {
+    box-sizing: border-box;
+    max-width: calc(100% - 2 * var(--group-gap));
+}
+
+:root[data-theme="phosphor"] .module-main:not(:has(.script-editor, .list-base, .block-list, .entity-list, .scripts-list, .debug-messages)) {
+    flex-grow: 0;
+}
+
+:root[data-theme="phosphor"] .module-main[data-module-name]::before {
+    content: attr(data-module-name);
+    background-position-x: 0;
+    padding: 0.5em 0 0.5em 1.85em;
+    margin-bottom: 0.8em;
+    overflow-wrap: anywhere;
+}
+
+:root[data-theme="phosphor"] :is(.description, .section-description, .field-description, .input-description, .hint, .description-tooltip) {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+:root[data-theme="phosphor"] :is(fieldset, ul.refs, ul.list-base, .debug-messages, .block-list, .entity-list, .scripts-list, .description-tooltip, .header-panel, .notification-dialog, .editor-theme-menu, pre, kbd) {
+    border-width: 1px;
+    border-radius: 0;
+}
+
+:root[data-theme="phosphor"] legend {
+    color: var(--amber);
+}
+
+:root[data-theme="phosphor"] :is(.theme-heading, .notifications-header, .notification-dialog-header) {
+    font-size: 1em;
+    padding: 0.7em;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    border-bottom: 1px dashed var(--section-border);
+}
+
+:root[data-theme="phosphor"] .header-panel {
+    right: 0;
+}
+
+:root[data-theme="phosphor"] :is(.notification-message, .notification-dialog-message, .notifications-empty, .notification-dialog pre) {
+    font-size: 14px;
+}
+
+:root[data-theme="phosphor"] .notification-time {
+    font-size: 13px;
+}
+
+:root[data-theme="phosphor"] .theme-panel button[aria-pressed="true"] {
+    color: var(--amber);
+}
+
+:root[data-theme="phosphor"] div.module-main :is(input[type=text], input[type=number], select, textarea):not(.script-editor *) {
+    box-sizing: border-box;
+    padding: 0.3em 0.4em;
+    border: 1px solid var(--input-border);
+    border-radius: 0;
+    background: var(--well);
+    color: var(--page-text);
+    font: 14px var(--font-body);
+    caret-color: var(--phosphor);
+}
+
+:root[data-theme="phosphor"] div.module-main input[type=number].w3 {
+    width: clamp(3.5em, 15vw, 4.75em);
+}
+
+:where(:root[data-theme="phosphor"]) div.module-main button:not(:where(.script-editor *)) {
+    border: 1px solid var(--input-border);
+    padding: 0.35em 0.6em;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+:root[data-theme="phosphor"] .scripts-list button {
+    min-width: max-content;
+}
+
+:root[data-theme="phosphor"] div.module-main button:not(.script-editor *):enabled:is(:hover, :focus-visible) {
+    background-color: var(--phosphor);
+    color: var(--well);
+}
+
+:root[data-theme="phosphor"] div.module-main button:not(.script-editor *):disabled {
+    opacity: 0.55;
+}
+
+:root[data-theme="phosphor"] :is(.hotbar-slot-selector > button, .editor-tool) {
+    border: 1px solid var(--input-border);
+    border-radius: 0;
+}
+
+:root[data-theme="phosphor"] .hotbar-slots input:checked + span {
+    color: var(--well);
+}
+
+/* Use the actual checkbox for keyboard and pointer input. */
+:root[data-theme="phosphor"] div.switch > div.checkbox {
+    width: auto;
+    height: auto;
+}
+
+:root[data-theme="phosphor"] div.switch > div.checkbox > label {
+    display: none;
+}
+
+:root[data-theme="phosphor"] div.switch > label {
+    padding-left: 0.65em;
+}
+
+:root[data-theme="phosphor"] div.switch > div.checkbox > input[type=checkbox],
+:root[data-theme="phosphor"] div.radio input[type=radio] + label::before {
+    appearance: none;
+    display: inline-block;
+    position: static;
+    margin: 0;
+    width: 3ch;
+    height: auto;
+    font: bold 1em/1.35 var(--font-body);
+    vertical-align: middle;
+    color: var(--page-text);
+    background: none;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    white-space: pre;
+    transition: none;
+}
+
+:root[data-theme="phosphor"] div.switch input[type=checkbox]::before {
+    content: "[ ]";
+}
+
+:root[data-theme="phosphor"] div.switch input[type=checkbox]:checked::before {
+    content: "[x]";
+    color: var(--amber);
+}
+
+:root[data-theme="phosphor"] div.radio input[type=radio] + label::before {
+    content: "( )";
+    margin-right: 0.6em;
+}
+
+:root[data-theme="phosphor"] div.radio input[type=radio]:checked + label::before {
+    content: "(*)";
+    background: none;
+    color: var(--amber);
+    box-shadow: none;
+}
+
+:root[data-theme="phosphor"] div.radio input[type=radio]:disabled + label {
+    opacity: 0.55;
+}
+
+:root[data-theme="phosphor"] :is(.switch input, input.cb, button:not(.script-editor *), .search input):focus-visible {
+    outline: 1px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+:root[data-theme="phosphor"] :is(.module-group, .header-panel) button:focus-visible {
+    outline-offset: -2px;
+    outline-style: dashed;
+}
+
+:root[data-theme="phosphor"] .module-group button:focus-visible {
+    outline-color: var(--well);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-theme="phosphor"] div.module-group > button {
+        transition: box-shadow 200ms ease-out;
+    }
+}
+
+@media (max-width: 40rem) {
+    :root[data-theme="phosphor"] div.main-header {
+        padding: 0.5em 0.75em 0.8em;
+        gap: 0.4em;
+    }
+
+    :root[data-theme="phosphor"] .main-header > div.title {
+        font-size: 1.2em;
+    }
+
+    :root[data-theme="phosphor"] .main-header > div.search > input {
+        max-width: none;
+        font-size: 16px;
+    }
+
+    :root[data-theme="phosphor"] .header-panel {
+        right: 0.75em;
+    }
+
+    :root[data-theme="phosphor"] div.module-main input[type=number].w3 {
+        appearance: textfield;
+        padding-inline: 3px;
+    }
+
+    :root[data-theme="phosphor"] input[type=number].w3::-webkit-inner-spin-button {
+        appearance: none;
+    }
+}
+
+@media (min-width: 22rem) and (max-width: 25rem) {
+    :root[data-theme="phosphor"] div.modules {
+        --columns: 2;
+    }
+}
+
+@media (max-width: 27rem) {
+    :root[data-theme="phosphor"] .module-group-header {
+        font-size: 13px;
+        letter-spacing: 0.04em;
+    }
+}
+
+@media (max-width: 27rem), (min-width: 73rem) and (max-width: 85rem) {
+    :root[data-theme="phosphor"] div.module-group > button {
+        font-size: 13px;
+    }
+}
+
+@media (pointer: coarse) {
+    :root[data-theme="phosphor"] div.module-group > button {
+        min-height: 40px;
+    }
+}

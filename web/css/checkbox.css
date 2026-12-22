@@ -1,0 +1,57 @@
+input[type=checkbox].cb {
+    appearance: none;
+    width: 2em;
+    height: 2em;
+    outline: none;
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+    border: 1px solid var(--checkbox-border);
+    border-radius: var(--checkbox-radius);
+    background: var(--checkbox-background);
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.2s;
+}
+
+input[type=checkbox].cb:hover:not(:checked):not(:disabled) {
+    border-color: var(--checkbox-border-hover);
+}
+
+input[type=checkbox].cb:checked {
+    background: var(--toggle-on);
+    border-color: var(--toggle-on);
+}
+
+input[type=checkbox].cb:disabled {
+    background: var(--checkbox-disabled);
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+input[type=checkbox].cb:disabled:checked {
+    background: var(--checkbox-disabled-checked);
+    border-color: var(--checkbox-border);
+}
+
+input[type=checkbox].cb::after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 0.4em;
+    height: 0.7em;
+    border: 0.2em solid var(--checkbox-mark);
+    border-top: 0;
+    border-left: 0;
+    left: 0.65em;
+    top: 0.4em;
+    opacity: 0;
+    transform: rotate(20deg);
+    transition: transform 0.3s ease, opacity 0.2s;
+}
+
+input[type=checkbox].cb:checked::after {
+    opacity: 1;
+    transform: rotate(43deg);
+    transition: transform 0.6s cubic-bezier(.2, .85, .32, 1.2), opacity 0.3s;
+}

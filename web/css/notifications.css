@@ -1,0 +1,160 @@
+button.bell > span.notifications-count {
+    background-color: var(--badge-background);
+    border-radius: 0.25em;
+    color: var(--badge-text);
+    font-size: 0.5em;
+    padding: 0 0.25em;
+    position: absolute;
+    right: -0.8em;
+    bottom: 0;
+}
+
+div.notifications-panel {
+    background-color: var(--popup-background);
+    border: 0.15em solid var(--popup-border);
+    border-radius: var(--popup-radius);
+    box-shadow: var(--popup-shadow);
+    box-sizing: border-box;
+    color: var(--popup-text);
+    max-height: calc(100vh - 6em);
+    overflow: hidden;
+    position: absolute;
+    right: 1.5em;
+    top: calc(100% + 0.35em);
+    width: min(24em, calc(100vw - 2em));
+    z-index: 10;
+}
+
+@media (max-width: 36rem) {
+    div.notifications-panel {
+        right: 1em;
+        top: calc(100% + 0.35em);
+    }
+}
+
+div.notifications-header,
+div.notification-dialog-header {
+    align-items: center;
+    background-color: var(--popup-header-background);
+    color: var(--popup-header-text);
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35em 0.6em;
+}
+
+div.notifications-header {
+    font-size: 1.25em;
+}
+
+div.notification-dialog-header {
+    font-size: 1.3em;
+}
+
+div.notifications-header > button,
+div.notification-dialog-header > button {
+    background: none;
+    border: 0;
+    color: var(--popup-header-text);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 1em;
+    line-height: 1;
+}
+
+div.notifications-header > button {
+    padding: 0.1em 0.25em;
+}
+
+div.notifications-list {
+    max-height: calc(100vh - 9em);
+    overflow-y: auto;
+}
+
+button.notification {
+    background-color: var(--notification-background);
+    border: 0;
+    border-bottom: 0.1em solid var(--notification-divider);
+    color: var(--popup-text);
+    cursor: pointer;
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1em;
+    padding: 0.55em 0.7em;
+    text-align: left;
+    width: 100%;
+}
+
+button.notification:hover,
+button.notification:focus-visible {
+    background-color: var(--notification-hover);
+}
+
+button.notification:focus-visible {
+    outline: 0.12em solid var(--focus-color);
+    outline-offset: -0.12em;
+}
+
+button.notification:last-of-type {
+    border-bottom: 0;
+}
+
+div.notification-title {
+    font-size: 1.05em;
+}
+
+div.notification-message {
+    font-family: var(--font-body);
+    font-size: 0.68em;
+    line-height: 1.35;
+    margin-top: 0.15em;
+    overflow-wrap: anywhere;
+}
+
+div.notification-time {
+    color: var(--notification-time);
+    font-family: var(--font-body);
+    font-size: 0.58em;
+    margin-top: 0.35em;
+}
+
+div.notifications-empty {
+    background-color: var(--notification-background);
+    font-family: var(--font-body);
+    font-size: 0.7em;
+    padding: 1em;
+    text-align: center;
+}
+
+dialog.notification-dialog {
+    background-color: var(--notification-background);
+    border: 0.2em solid var(--popup-border);
+    border-radius: var(--popup-radius);
+    box-shadow: var(--dialog-shadow);
+    box-sizing: border-box;
+    color: var(--popup-text);
+    max-height: calc(100vh - 2em);
+    padding: 0;
+    width: min(46em, calc(100vw - 2em));
+}
+
+dialog.notification-dialog::backdrop {
+    background-color: var(--dialog-backdrop);
+}
+
+div.notification-dialog-message {
+    font-family: var(--font-body);
+    font-size: 0.72em;
+    padding: 1em 1em 0;
+}
+
+dialog.notification-dialog > pre {
+    background-color: var(--notification-details-background);
+    border: 0.1em solid var(--notification-divider);
+    box-sizing: border-box;
+    font-family: var(--font-code);
+    font-size: 0.58em;
+    margin: 1em;
+    max-height: calc(100vh - 11em);
+    overflow: auto;
+    padding: 0.75em;
+}

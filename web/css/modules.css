@@ -1,0 +1,351 @@
+/* modules */
+
+div.module-main {
+    background-color: var(--panel-background);
+    border-radius: var(--panel-radius);
+    display: inline-flex;
+    padding: var(--panel-padding);
+    flex-direction: column;
+    justify-content: start;
+    gap: 0.15em;
+    text-align: left;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    flex-grow: 1;
+    align-self: center;
+    max-width: calc(100% - 4em);
+    min-width: 0;
+    width: 48em;
+}
+
+div.module-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    flex-grow: 1;
+}
+
+div.description {
+    color: var(--description-text);
+    font-family: var(--font-body);
+    font-size: 0.8em;
+    margin-bottom: 1em;
+    max-width: 60em;
+}
+
+div.description > div.additional {
+    margin-top: 0.5em;
+}
+
+span.field-description {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.8em;
+    white-space: nowrap;
+}
+
+div.section-description {
+    color: var(--description-text);
+    font-family: var(--font-body);
+    font-size: 0.8em;
+}
+
+fieldset {
+    border-width: 0.2em;
+    border-style: solid;
+    border-radius: var(--section-radius);
+    border-color: var(--section-border);
+}
+
+legend {
+    padding: 0 0.25em;
+}
+
+div.filter {
+    display: flex;
+    gap: 0.5em;
+}
+
+div.input-description {
+    font-family: var(--font-body);
+    font-size: 0.8em;
+    display: inline-block;
+}
+
+/* lists */
+
+ul.list-base {
+    list-style: none;
+    overflow-y: auto;
+    border-width: 0.2em;
+    border-style: solid;
+    border-color: var(--section-border);
+    padding: 0;
+    margin: 0;
+}
+
+ul.list-base > li {
+    display: flex;
+    flex-direction: row;
+    padding: 0.2em 0.4em;
+    gap: 1em;
+    font-family: var(--font-body);
+    border-bottom-width: 0.1em;
+    border-bottom-style: solid;
+}
+
+table.main-table > thead > tr > th {
+    font-family: var(--font-system);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+table.main-table > tbody > tr > td {
+    padding: 0 12px;
+}
+
+table.main-table > tbody > tr > td > button {
+    width: 100%;
+}
+
+span.explanation {
+    display: inline-block;
+    font-family: var(--font-system);
+    font-size: 12px;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+label.switch-label {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+label.switch-label > span {
+    display: inline-block;
+    font-family: var(--font-system);
+    font-size: 16px;
+    margin: 4px 8px 8px 8px;
+}
+
+input[type=number] {
+    border-width: 1px;
+    border-style: solid;
+    font-family: var(--font-system);
+    font-size: 14px;
+}
+
+input.search {
+    width: 300px;
+}
+
+h2.module-header {
+    font-family: var(--font-system);
+    margin: 0;
+}
+
+/* cube */
+div.perspective {
+    position: relative;
+    perspective: 900px;
+}
+
+ul.cube {
+    animation: rotateY linear infinite 5s;
+    list-style: none;
+    width: 24px;
+    height: 24px;
+    transform-style: preserve-3d;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    margin: 6px 12px;
+    padding: 0;
+}
+
+ul.cube > li {
+    background-size: 100%;
+    image-rendering: pixelated;
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+li.front {
+    transform: rotateY(30deg) rotateX(90deg) translateY(50%) rotateX(-90deg);
+}
+
+li.left {
+    transform: rotateY(30deg) translateX(-50%) rotateY(-90deg);
+}
+
+li.back {
+    transform: rotateY(30deg) rotateY(180deg) rotateX(90deg) translateY(50%) rotateX(-90deg);
+}
+
+li.right {
+    transform: rotateY(30deg) translateX(50%) rotateY(90deg);
+}
+
+li.top {
+    transform: rotateY(30deg) translateY(-50%) rotateX(90deg);
+}
+
+li.bottom {
+    transform: rotateY(30deg) translateY(50%) rotateX(-90deg);
+}
+
+@keyframes rotateY {
+    from {
+        transform: rotateY(0) rotateX(45deg);
+    }
+    to {
+        transform: rotateY(359.99deg) rotateX(45deg);
+    }
+}
+
+/* Kill Aura */
+
+ul.kill-aura-priority-list {
+    border: none;
+    width: 1000px;
+}
+
+ul.kill-aura-priority-list > li {
+    gap: 4px;
+}
+
+ul.kill-aura-priority-list div.c0 {
+    align-items: center;
+    display: flex;
+}
+
+ul.kill-aura-priority-list div.c1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+}
+
+ul.kill-aura-priority-list div.c2 {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+}
+
+ul.kill-aura-priority-list div.c2 button.add-button {
+    width: 80px;
+}
+
+/* Scripts */
+
+ul.refs {
+    list-style: none;
+    width: 1000px;
+    height: 600px;
+    border: 4px solid var(--code-text);
+    border-radius: 2px;
+    padding: 0;
+    font-family: var(--font-code);
+    font-size: 16px;
+    overflow: auto;
+}
+
+ul.refs > li {
+    display: block;
+    padding: 4px 8px;
+}
+
+ul.refs .method {
+    color: var(--code-method);
+}
+
+ul.refs .class {
+    color: var(--code-class);
+}
+
+ul.refs .comment {
+    color: var(--code-comment);
+}
+
+div.debug-messages span.time {
+    color: var(--log-time);
+}
+
+ul.item-list > li {
+    align-items: center;
+    gap: 12px;
+}
+
+ul.marker-list {
+    width: 1000px;
+}
+
+ul.marker-list > li {
+    align-items: center;
+    gap: 8px;
+}
+
+ul.marker-list button.btn {
+    width: 80px;
+}
+
+ul.marker-list div.name {
+    width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+ul.marker-list div.dimension {
+    width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+ul.marker-list div.color {
+    width: 40px;
+}
+
+ul.marker-list div.coordinates {
+    width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+div.debug-messages {
+    border: 4px solid var(--log-border);
+    font-family: var(--font-log);
+    display: flex;
+    flex-basis: 10em;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-top: 12px;
+    overflow: scroll;
+    white-space: pre;
+}
+
+pre {
+    background: var(--code-background);
+    color: var(--code-text);
+    font-size: 0.9em;
+    margin: 0.5em 0;
+    padding: 0.4em 1em;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+span.hint {
+    color: var(--description-text);
+    font-family: var(--font-body);
+    font-size: 0.7em;
+}

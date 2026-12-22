@@ -1,0 +1,114 @@
+div.main-header {
+    background-color: var(--header-background);
+    display: flex;
+    gap: 0.5em;
+    min-height: 4em;
+    position: relative;
+}
+
+div.main-header > div {
+    align-items: center;
+    display: flex;
+    min-width: 0;
+}
+
+div.main-header > div.title {
+    color: var(--header-text);
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    font-size: 2em;
+    overflow-wrap: anywhere;
+    padding-left: 1.5em;
+}
+
+div.main-header > div.search {
+    flex: 1 1 20em;
+    justify-content: right;
+}
+
+div.main-header > div.notifications {
+    display: flex;
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-right: 1.5em;
+    position: relative;
+}
+
+button.bell {
+    align-items: center;
+    background: none;
+    border: 0;
+    color: var(--header-text);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    padding: 0.25em 0;
+    position: relative;
+}
+
+button.bell:hover,
+button.bell:focus-visible {
+    filter: brightness(1.1);
+}
+
+button.bell:focus-visible {
+    outline: 0.1em solid var(--header-focus-color);
+    outline-offset: 0.15em;
+}
+
+div.main-header div.title a,
+div.main-header div.title a:visited {
+    color: var(--header-text);
+    min-width: 0;
+}
+
+div.main-header > div.search > input {
+    border: 0;
+    border-radius: var(--search-radius);
+    box-sizing: border-box;
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    max-width: 20em;
+    min-width: 0;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    width: 100%;
+}
+
+@media (max-width: 36rem) {
+    div.main-header {
+        display: grid;
+        gap: 0.5em;
+        grid-template-columns: minmax(0, 1fr) auto;
+        min-height: 0;
+        padding: 0.75em 1em 1em;
+    }
+
+    div.main-header > div.title {
+        font-size: 1.75em;
+        grid-column: 1;
+        grid-row: 1;
+        padding-left: 0;
+    }
+
+    div.main-header > div.search {
+        flex: 0 0 auto;
+        width: 100%;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding-right: 0;
+    }
+
+    div.main-header > div.notifications {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        padding-right: 0;
+        position: static;
+    }
+
+    div.main-header > div.search > input {
+        max-width: none;
+    }
+}

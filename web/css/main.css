@@ -5,37 +5,36 @@ div.main {
 
 div.modules {
     display: grid;
-    gap: 1em;
+    gap: var(--group-gap);
     grid-template-columns: repeat(6, minmax(8em, 12em));
     justify-content: center;
     margin: 0.5em;
 }
 
 div.module-group {
-    background-color: var(--color3);
-    border-radius: 2em;
+    background-color: var(--group-background);
+    border-radius: var(--group-radius);
     box-sizing: border-box;
     display: flex;
-    justify-content: center;
     min-width: 0;
-    padding: 1em clamp(0.5em, 1vw, 1em);
+    padding: var(--group-padding);
     flex-direction: column;
     justify-content: start;
-    gap: 0.15em;
+    gap: var(--module-button-gap);
 }
 
 div.module-group-header {
-    color: var(--color8);
+    color: var(--group-heading);
     font-size: 1.5em;
     text-align: center;
 }
 
 div.module-group > button {
-    background-color: var(--color4);
+    background-color: var(--module-button-background);
     border-width: 0;
-    border-radius: 0.5em;
-    color: var(--color1);
-    font-family: var(--font);
+    border-radius: var(--button-radius);
+    color: var(--module-button-text);
+    font-family: var(--font-display);
     font-size: 1em;
     min-width: 0;
     overflow: hidden;
@@ -44,27 +43,27 @@ div.module-group > button {
 }
 
 div.module-group > button.local-link {
-    color: #4070BF;
+    color: var(--module-button-local-link);
 }
 
 div.module-group > button.external-link {
-    color: #74571C;
+    color: var(--module-button-external-link);
 }
 
 div.module-group > button.dangerous {
-    color: #951600;
+    color: var(--module-button-danger);
 }
 
 div.module-group > button.active {
-    color: var(--color7);
+    color: var(--module-button-active);
 }
 
 div.module-group > button:hover {
-    background-color: var(--color6);
+    background-color: var(--module-button-hover);
 }
 
 div.module-group > button.faded {
-    opacity: 0.2;
+    opacity: var(--module-button-faded-opacity);
 }
 
 @media (max-width: 73rem) {
@@ -86,13 +85,13 @@ div.module-group > button.faded {
 }
 
 div.information {
-    color: #404040;
+    color: var(--information-text);
     position: absolute;
     bottom: 0;
     right: 0;
     text-align: right;
     font-size: 0.7em;
-    font-family: monospace;
+    font-family: var(--font-code);
     font-weight: bold;
     letter-spacing: -0.03em;
     margin: 0.5em;

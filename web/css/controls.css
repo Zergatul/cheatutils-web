@@ -1,0 +1,64 @@
+/* inputs */
+
+div.module-main input[type=text],
+div.module-main input[type=number],
+div.module-main select {
+    border-width: 0.1em;
+    border-style: solid;
+    border-radius: var(--input-radius);
+    border-color: var(--input-border);
+    font-family: var(--font-body);
+    font-size: 0.9em;
+}
+
+div.module-main input[type=text]:focus,
+div.module-main input[type=number]:focus,
+div.module-main select:focus {
+    outline: 0.12em solid var(--focus-color);
+}
+
+/* buttons */
+
+div.module-main button {
+    background-color: var(--button-background);
+    border-width: 0;
+    border-radius: var(--button-radius);
+    color: var(--button-text);
+    font-family: var(--font-display);
+    font-size: 1em;
+}
+
+div.module-main button:hover:not(:disabled) {
+    background-color: var(--button-hover);
+}
+
+div.module-main button:disabled {
+    cursor: not-allowed;
+}
+
+div.actions {
+    display: flex;
+    gap: 1em;
+}
+
+button.action {
+    width: 10em;
+}
+
+kbd {
+    background-color: var(--key-background);
+    border-color: var(--key-border);
+    color: var(--key-text);
+    border-radius: 3px;
+    border-width: 1px;
+    border-style: solid;
+    display: inline-block;
+    font-size: 1em;
+    font-weight: 700;
+    padding: 2px 4px;
+    white-space: nowrap;
+}
+
+kbd + kbd {
+    margin-left: 4px;
+}

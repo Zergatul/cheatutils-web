@@ -1,0 +1,107 @@
+/* Default theme. Other themes can override individual roles on :root[data-theme]. */
+:root {
+    --font-display: "New Amsterdam", sans-serif;
+    --font-body: "Roboto", sans-serif;
+    --font-system: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    --font-code: monospace;
+    --font-log: "Courier New", Courier, monospace;
+    --page-font-size: 16pt;
+    --page-background: #B79246;
+    --page-text: CanvasText;
+    --link-text: #122741;
+    --focus-color: #317F35;
+
+    /* Header and search */
+    --header-background: #122741;
+    --header-text: #F8FAEB;
+    --header-focus-color: #B79246;
+    --search-radius: 0.6em;
+    --badge-background: #ABB5AC;
+    --badge-text: #122741;
+
+    /* Module browser */
+    --group-gap: 1em;
+    --group-background: #246673;
+    --group-heading: #000000;
+    --group-radius: 2em;
+    --group-padding: 1em clamp(0.5em, 1vw, 1em);
+    --module-button-gap: 0.15em;
+    --module-button-background: #ABB5AC;
+    --module-button-hover: #919992;
+    --module-button-text: #122741;
+    --module-button-active: #317F35;
+    --module-button-local-link: #4070BF;
+    --module-button-external-link: #74571C;
+    --module-button-danger: #951600;
+    --module-button-faded-opacity: 0.2;
+    --information-text: #404040;
+
+    /* Settings and controls */
+    --panel-background: #ABB5AC;
+    --panel-padding: 1em;
+    --panel-radius: 1em;
+    --section-gap: 16px;
+    --section-border: #122741;
+    --section-radius: 0.5em;
+    --description-text: #122741;
+    --input-border: #000000;
+    --input-radius: 0.2em;
+    --button-background: #F8FAEB;
+    --button-hover: #B79246;
+    --button-text: #122741;
+    --button-radius: 0.5em;
+    --suggestion-background: #FFFFFF;
+    --suggestion-border: #CCCCCC;
+    --suggestion-hover: #F0F0F0;
+
+    /* Switches and hotbar slots share their on/off colors. */
+    --toggle-off: #122741;
+    --toggle-on: #317F35;
+    --toggle-thumb: #ABB5AC;
+    --toggle-thumb-active: #F8FAEB;
+    --hotbar-background: #000000;
+    --hotbar-slot-text: #F8FAEB;
+    --radio-background: #F8FAEB;
+    --radio-disabled: transparent;
+    --checkbox-background: #FFFFFF;
+    --checkbox-border: #BBC1E1;
+    --checkbox-border-hover: #122741;
+    --checkbox-mark: #FFFFFF;
+    --checkbox-disabled: #F6F8FF;
+    --checkbox-disabled-checked: #E1E6F9;
+    --checkbox-radius: 0.4em;
+
+    /* Notifications, dialogs and help */
+    --popup-background: #ABB5AC;
+    --popup-text: #122741;
+    --popup-border: #122741;
+    --popup-radius: 0.6em;
+    --popup-shadow: 0 0.35em 1em #00000066;
+    --popup-header-background: #246673;
+    --popup-header-text: #F8FAEB;
+    --notification-background: #F8FAEB;
+    --notification-hover: #E9EDDE;
+    --notification-details-background: #E9EDDE;
+    --notification-divider: #919992;
+    --notification-time: #526052;
+    --dialog-backdrop: #00000088;
+    --dialog-shadow: 0 0.5em 1.5em #00000099;
+    --help-icon-background: #122741;
+    --help-icon-text: #FFFFFF;
+    --tooltip-background: #FFFFFF;
+    --tooltip-text: #000000;
+    --tooltip-shadow: 0.4em 0.4em 0.4em rgba(0, 0, 0, 0.6);
+
+    /* Keys, scripts and diagnostics */
+    --key-background: #EEEEEE;
+    --key-border: #B4B4B4;
+    --key-text: #333333;
+    --code-background: #CDD8CE;
+    --code-text: #000000;
+    --code-method: #00627A;
+    --code-class: #0033B3;
+    --code-comment: #277813;
+    --log-time: #000CFF;
+    --log-border: #1E1F22;
+    --editor-background: #000000;
+}

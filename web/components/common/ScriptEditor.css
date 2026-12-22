@@ -10,7 +10,7 @@ div.script-editor {
 }
 
 div.script-editor.fullscreen {
-    background-color: black;
+    background-color: var(--editor-background);
     flex-basis: auto;
     inset: 0;
     position: fixed;

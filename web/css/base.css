@@ -1,0 +1,104 @@
+/* Compatibility with module styles in the Minecraft branches. */
+:root {
+    --color1: var(--section-border);
+    --color2: var(--button-background);
+    --color4: var(--panel-background);
+    --font2: var(--font-body);
+}
+
+body {
+    background-color: var(--page-background);
+    color: var(--page-text);
+    box-sizing: border-box;
+    font-family: var(--font-display);
+    font-size: var(--page-font-size);
+    margin: 0;
+}
+
+div#vue-app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+[v-cloak] {
+    display: none !important;
+}
+
+a, a:visited {
+    color: var(--link-text);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* common */
+
+.padding-bottom {
+    padding-bottom: 0.5em;
+}
+
+.margin-vertical {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+
+.smaller {
+    font-size: 0.75em;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+    align-items: center;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.w3 {
+    width: 3em;
+}
+
+.w4 {
+    width: 4em;
+}
+
+.w5 {
+    width: 5em;
+}
+
+.w6 {
+    width: 6em;
+}
+
+.w8 {
+    width: 8em;
+}
+
+.w10 {
+    width: 10em;
+}
+
+.w12 {
+    width: 12em;
+}
+
+.w20 {
+    width: 20em;
+}
+
+.w30 {
+    width: 30em;
+}
+
+.input-container {
+    display: inline-flex;
+    justify-content: center;
+    vertical-align: middle;
+}

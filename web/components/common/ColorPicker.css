@@ -1,10 +1,26 @@
+fieldset:has(> .color-picker) {
+    flex-wrap: wrap;
+}
+
+fieldset > .color-picker + div {
+    flex: 1 1 12em;
+}
+
 .color-picker {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8em;
     border-width: 0.15em;
     border-style: solid;
     border-radius: 0.3em;
     border-color: var(--section-border);
     padding: 0.4em;
+}
+
+/* The wheel reads pixel coordinates directly from the canvas. */
+.color-picker > canvas {
+    flex-shrink: 0;
 }
 
 .color-picker > div.c2 {
@@ -13,14 +29,13 @@
     align-items: center;
     font-family: var(--font-body);
     font-size: 0.8em;
-    margin-left: 1em;
     gap: 0.5em;
 }
 
 .color-picker > div.c2 > div.c3 {
     display: flex;
-    flex-direction: row;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 0.5em 16px;
 }
 
 .color-picker div.slider {
@@ -40,7 +55,7 @@
 
 .color-picker div.slider input[type=number] {
     box-sizing: border-box;
-    width: 3.5em;
+    width: max(3.5em, 3ch + 1.75rem);
     text-align: right;
 }
 
@@ -67,7 +82,7 @@
 .color-picker div.c4 {
     box-sizing: border-box;
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
 }

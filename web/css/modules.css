@@ -15,7 +15,7 @@ div.module-main {
     align-self: center;
     max-width: calc(100% - 4em);
     min-width: 0;
-    width: 48em;
+    width: var(--panel-width);
 }
 
 div.module-sections {
@@ -23,6 +23,11 @@ div.module-sections {
     flex-direction: column;
     gap: var(--section-gap);
     flex-grow: 1;
+}
+
+div.description,
+div.section-description {
+    overflow-wrap: anywhere;
 }
 
 div.description {
@@ -51,6 +56,7 @@ div.section-description {
 }
 
 fieldset {
+    min-width: 0;
     border-width: 0.2em;
     border-style: solid;
     border-radius: var(--section-radius);
@@ -138,6 +144,7 @@ input[type=number] {
 
 input.search {
     width: 300px;
+    min-width: 0;
 }
 
 h2.module-header {
@@ -210,47 +217,15 @@ li.bottom {
     }
 }
 
-/* Kill Aura */
-
-ul.kill-aura-priority-list {
-    border: none;
-    width: 1000px;
-}
-
-ul.kill-aura-priority-list > li {
-    gap: 4px;
-}
-
-ul.kill-aura-priority-list div.c0 {
-    align-items: center;
-    display: flex;
-}
-
-ul.kill-aura-priority-list div.c1 {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 100%;
-}
-
-ul.kill-aura-priority-list div.c2 {
-    align-items: center;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-}
-
-ul.kill-aura-priority-list div.c2 button.add-button {
-    width: 80px;
-}
-
 /* Scripts */
 
 ul.refs {
     list-style: none;
-    width: 1000px;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
     height: 600px;
-    border: 4px solid var(--code-text);
+    border: 0.2em solid var(--section-border);
     border-radius: 2px;
     padding: 0;
     font-family: var(--font-code);
@@ -284,44 +259,6 @@ ul.item-list > li {
     gap: 12px;
 }
 
-ul.marker-list {
-    width: 1000px;
-}
-
-ul.marker-list > li {
-    align-items: center;
-    gap: 8px;
-}
-
-ul.marker-list button.btn {
-    width: 80px;
-}
-
-ul.marker-list div.name {
-    width: 200px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-ul.marker-list div.dimension {
-    width: 200px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-ul.marker-list div.color {
-    width: 40px;
-}
-
-ul.marker-list div.coordinates {
-    width: 320px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
 div.debug-messages {
     border: 4px solid var(--log-border);
     font-family: var(--font-log);
@@ -348,4 +285,54 @@ span.hint {
     color: var(--description-text);
     font-family: var(--font-body);
     font-size: 0.7em;
+}
+
+@media (max-width: 40rem) {
+    div.module-main {
+        margin: 0.5em;
+        max-width: calc(100% - 2em);
+        padding: 0.5em;
+    }
+
+    div.module-main .flex-row,
+    fieldset.item-list div.search {
+        flex-wrap: wrap;
+    }
+
+    span.field-description {
+        white-space: normal;
+    }
+
+    div.module-main :is(input, select, textarea, button):not(.script-editor *) {
+        max-width: 100%;
+    }
+
+    table.inputs-table,
+    table.interaction-editor {
+        width: 100%;
+    }
+
+    table.inputs-table td,
+    table.interaction-editor td {
+        min-width: 0;
+    }
+
+    table.inputs-table input {
+        box-sizing: border-box;
+    }
+
+    /* Put the explanation or secondary action below the label and control. */
+    table.inputs-table tr,
+    table.interaction-editor tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 0.25em;
+        margin-bottom: 0.5em;
+    }
+
+    table.inputs-table td:nth-child(3),
+    table.interaction-editor td:nth-child(3) {
+        grid-column: 1 / -1;
+    }
 }

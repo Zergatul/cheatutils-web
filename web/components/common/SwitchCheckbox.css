@@ -12,6 +12,7 @@ div.switch {
 
 div.switch > div.checkbox {
     display: inline-block;
+    flex-shrink: 0;
     height: var(--height);
     width: calc(var(--height) * 2);
 }

@@ -37,6 +37,7 @@
     --information-text: #D5E7E9;
 
     /* Settings and controls */
+    --panel-width: 48em;
     --panel-background: #ABB5AC;
     --panel-padding: 1em;
     --panel-radius: 1em;
@@ -44,6 +45,13 @@
     --section-border: #122741;
     --section-radius: 0.5em;
     --description-text: #122741;
+    --table-border: #00627A;
+    --identifier-text: #242583;
+    --class-name-text: #781616;
+    --interface-text: #674509;
+    --error-text: #8C1010;
+    --remove-icon: #880000;
+    --remove-hover: #BD9494;
     --input-border: #000000;
     --input-radius: 0.2em;
     --button-background: #F8FAEB;

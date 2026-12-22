@@ -32,9 +32,9 @@ div.radio input[type=radio]:checked + label::before {
     box-shadow: inset 0 0 0 4px var(--radio-background);
 }
 
-div.radio input[type=radio]:focus + label::before {
-    outline: none;
-    border-color: var(--focus-color);
+div.radio input[type=radio]:focus-visible + label::before {
+    outline: 0.12em solid var(--focus-color);
+    outline-offset: 0.1em;
 }
 
 div.radio input[type=radio]:disabled + label::before {

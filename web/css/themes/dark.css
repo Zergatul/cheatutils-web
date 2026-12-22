@@ -31,6 +31,7 @@
     --module-button-faded-opacity: 0.32;
     --information-text: #93a5bd;
 
+    --panel-width: 56em;
     --panel-background: var(--group-background);
     --panel-padding: 1.25em;
     --panel-radius: var(--group-radius);
@@ -38,6 +39,13 @@
     --section-border: #657994;
     --section-radius: 0.5em;
     --description-text: #c2cee0;
+    --table-border: var(--section-border);
+    --identifier-text: #91C6FF;
+    --class-name-text: #F7ACB5;
+    --interface-text: #FFCD85;
+    --error-text: #FF999F;
+    --remove-icon: var(--error-text);
+    --remove-hover: #5A303D;
     --input-border: #586c88;
     --input-radius: 0.35em;
     --button-background: #30445e;
@@ -153,6 +161,14 @@
 
 :where(:root[data-theme="dark"]) div.module-main button {
     padding: 0.3em 0.6em;
+}
+
+:where(:root[data-theme="dark"]) div.module-main button:disabled {
+    opacity: 0.6;
+}
+
+:where(:root[data-theme="dark"]) div.module-main input[type=number].w3 {
+    width: 4.5em;
 }
 
 :root[data-theme="dark"] div.module-main input:is([type=text], [type=number]),

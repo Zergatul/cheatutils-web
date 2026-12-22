@@ -1,0 +1,497 @@
+/* Desktop 98 */
+:root[data-theme="desktop 98"] {
+    color-scheme: light;
+    --face: #c0c0c0;
+    --raised: inset 1px 1px white, inset -1px -1px black,
+              inset 2px 2px #dfdfdf, inset -2px -2px #808080;
+    --sunken: inset 1px 1px #808080, inset -1px -1px white,
+              inset 2px 2px black, inset -2px -2px #dfdfdf;
+    --title-bar: linear-gradient(90deg, #000080, #1084d0);
+
+    --font-system: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    --font-display: var(--font-system);
+    --font-body: var(--font-system);
+    --page-font-size: 15px;
+    --page-background: #008080;
+    --page-text: black;
+    --link-text: #000080;
+    --focus-color: #000080;
+
+    --header-background: var(--face);
+    --header-text: black;
+    --header-focus-color: black;
+    --search-radius: 0;
+    --badge-background: #a00000;
+    --badge-text: white;
+
+    --group-gap: clamp(8px, 1vw, 16px);
+    --group-background: var(--face);
+    --group-heading: white;
+    --group-radius: 0;
+    --group-padding: 4px;
+    --module-button-gap: 2px;
+    --module-button-background: var(--face);
+    --module-button-hover: #d4d4d4;
+    --module-button-text: black;
+    --module-button-active: black;
+    --module-button-local-link: #000080;
+    --module-button-external-link: #5c0075;
+    --module-button-danger: #880000;
+    --module-button-faded-opacity: 0.32;
+    --information-text: #222;
+
+    --panel-width: 58em;
+    --panel-background: var(--face);
+    --panel-padding: 15px;
+    --panel-radius: 0;
+    --section-border: #808080;
+    --section-radius: 0;
+    --description-text: black;
+    --table-border: #808080;
+    --input-border: #808080;
+    --input-radius: 0;
+    --button-background: var(--face);
+    --button-hover: #d4d4d4;
+    --button-text: black;
+    --button-radius: 0;
+    --suggestion-hover: #000080;
+    --suggestion-border: black;
+
+    --toggle-off: var(--face);
+    --toggle-on: #000080;
+    --hotbar-background: var(--face);
+    --hotbar-slot-text: black;
+    --radio-background: white;
+    --radio-disabled: var(--face);
+    --checkbox-radius: 0;
+    --checkbox-mark: black;
+    --checkbox-disabled: var(--face);
+    --checkbox-disabled-checked: var(--face);
+
+    --popup-background: var(--face);
+    --popup-border: #808080;
+    --popup-text: black;
+    --popup-radius: 0;
+    --popup-shadow: var(--raised), 2px 2px #0006;
+    --popup-header-background: var(--title-bar);
+    --popup-header-text: white;
+    --notification-background: var(--face);
+    --notification-hover: #000080;
+    --notification-details-background: white;
+    --notification-divider: #808080;
+    --notification-time: #333;
+    --dialog-shadow: var(--popup-shadow);
+    --help-icon-background: #000080;
+    --tooltip-background: #ffffe1;
+    --tooltip-shadow: 2px 2px #0005;
+    --key-background: var(--face);
+    --key-text: black;
+    --code-background: white;
+    --code-text: black;
+    --code-method: #000080;
+    --log-time: #000080;
+    --log-border: #808080;
+}
+
+/* Window frames and title bars */
+:root[data-theme="desktop 98"] :is(.main-header, .module-group, .module-main) {
+    box-shadow: var(--raised);
+}
+
+:root[data-theme="desktop 98"] :is(.module-group-header, .theme-heading, .notifications-header, .notification-dialog-header),
+:root[data-theme="desktop 98"] .module-main[data-module-name]::before {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--title-bar);
+    color: white;
+    font: bold 14px/1.25 var(--font-system);
+    padding: 4px 6px;
+}
+
+:root[data-theme="desktop 98"] div.main-header {
+    min-height: 0;
+    padding: 7px 10px;
+    gap: 8px;
+}
+
+:root[data-theme="desktop 98"] .main-header > div.title {
+    padding: 0;
+    font-size: 18px;
+    font-weight: bold;
+    column-gap: 6px;
+}
+
+:root[data-theme="desktop 98"] .title a:not(:hover) {
+    text-decoration: none;
+}
+
+:root[data-theme="desktop 98"] .title a:first-child::before {
+    content: "";
+    display: inline-block;
+    vertical-align: middle;
+    width: 24px;
+    height: 24px;
+    margin-right: 7px;
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M2 1h20v17h-7v2h4v3H5v-3h4v-2H2z'/><path fill='white' d='M2 1h19v16H2zM5 20h13v2H5z'/><path fill='silver' d='M3 2h18v15H3zM10 18h4v3h-4z'/><path fill='gray' d='M4 3h16v11H4z'/><path fill='navy' d='M5 4h14v9H5z'/><path fill='teal' d='M6 5h12v7H6z'/><path fill='aqua' d='M7 6h6v1H8v2H7z'/><path fill='green' d='M16 15h3v1h-3z'/></svg>");
+}
+
+:root[data-theme="desktop 98"] .main-header > div.header-actions {
+    padding: 0;
+    gap: 4px;
+}
+
+:root[data-theme="desktop 98"] .header-actions > button {
+    background: var(--face);
+    min-width: 34px;
+    min-height: 32px;
+    filter: none;
+}
+
+:root[data-theme="desktop 98"] .header-actions > button > span[aria-hidden] {
+    font-size: 0;
+    width: 20px;
+    height: 20px;
+}
+
+:root[data-theme="desktop 98"] .theme-toggle > span {
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path stroke='black' fill='khaki' d='M10 1a9 9 0 1 0 0 18c5 0-1-6 5-6 7 0 4-12-5-12Z'/><circle cx='5' cy='12' r='2' fill='blue'/><circle cx='6' cy='6' r='2' fill='red'/><circle cx='11' cy='4' r='2' fill='green'/><circle cx='15' cy='8' r='2' fill='purple'/><circle cx='9' cy='14' r='1.5'/></svg>");
+}
+
+:root[data-theme="desktop 98"] .bell > span[aria-hidden] {
+    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><g stroke='black' fill='gold'><circle cx='10' cy='16' r='2.5'/><path d='M9 1h2v2q5 1 5 9l2 2v2H2v-2l2-2q0-8 5-9z'/></g><path stroke='white' stroke-width='2' d='M6 12q0-5 3-7'/><path stroke='darkorange' stroke-width='2' d='M13 6l2 8H4'/></svg>");
+}
+
+:root[data-theme="desktop 98"] .bell .notifications-count {
+    right: -5px;
+    bottom: -3px;
+    font: bold 11px var(--font-system);
+    border: 1px solid white;
+    border-radius: 0;
+}
+
+:root[data-theme="desktop 98"] .main-header > div.search > input {
+    max-width: 26em;
+    font-size: 14px;
+    height: 30px;
+    box-shadow: var(--sunken);
+    outline: none;
+}
+
+:root[data-theme="desktop 98"] .main-header > div.search > input:focus {
+    outline: 1px dotted black;
+    outline-offset: -5px;
+}
+
+/* The module windows size to their contents. */
+:root[data-theme="desktop 98"] div.modules {
+    grid-template-columns: repeat(var(--columns), minmax(0, 14em));
+    align-items: start;
+    margin: var(--group-gap);
+    counter-reset: group;
+}
+
+:root[data-theme="desktop 98"] .module-group-header {
+    counter-increment: group;
+    margin-bottom: 2px;
+}
+
+:root[data-theme="desktop 98"] .module-group-header::after {
+    content: counter(group, decimal-leading-zero);
+    margin-left: auto;
+    padding: 2px 5px;
+    color: black;
+    background: var(--face);
+    box-shadow: var(--raised);
+    font: bold 12px/1.2 "Courier New", monospace;
+}
+
+:root[data-theme="desktop 98"] .module-group-header::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background: var(--icon);
+}
+
+:root[data-theme="desktop 98"] [data-group="automation"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='gold' stroke='black' d='M8 1h6L9 7h4L3 16l3-7H3z'/><path stroke='white' d='M9 2 6 7'/></svg>");
+}
+
+:root[data-theme="desktop 98"] [data-group="esp"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path stroke='black' fill='white' d='M0 8Q8-3 16 8Q8 19 0 8Z'/><circle cx='8' cy='8' r='4' fill='deepskyblue'/><circle cx='8' cy='8' r='2.5'/><circle cx='9' cy='7' r='1' fill='white'/></svg>");
+}
+
+:root[data-theme="desktop 98"] [data-group="hacks"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path stroke='black' fill='silver' d='M4 9 12 1h3v3L7 12z'/><path stroke='white' d='M5 9l8-8'/><path stroke='black' fill='gold' d='M2 8l1-2 7 7-2 1-2-2-3 3-2-2 3-3z'/></svg>");
+}
+
+:root[data-theme="desktop 98"] [data-group="visuals"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path stroke='yellow' stroke-width='2' d='M8 0v16M0 8h16M2 2l12 12m0-12L2 14'/><circle cx='8' cy='8' r='5' fill='gold' stroke='darkorange'/><path stroke='white' d='M5 8q0-3 3-3'/></svg>");
+}
+
+:root[data-theme="desktop 98"] [data-group="scripting"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='black' stroke='silver' d='M.5 2.5h15v11H.5z'/><path stroke='lime' fill='none' d='m3 5 3 3-3 3m4-.5h5'/></svg>");
+}
+
+:root[data-theme="desktop 98"] [data-group="utility"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path stroke='black' fill='gold' d='M1 3h6l2 2h6v9H1z'/><path fill='khaki' stroke='darkgoldenrod' d='M1 6h14l-2 7H1z'/><path stroke='white' d='M2 7h11'/></svg>");
+}
+
+:root[data-theme="desktop 98"] div.module-group > button {
+    position: relative;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.25;
+    padding: 5px 9px;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+:root[data-theme="desktop 98"] div.module-group > button.active {
+    padding-right: 25px;
+}
+
+:root[data-theme="desktop 98"] div.module-group > button.active::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 6px);
+    right: 8px;
+    width: 12px;
+    height: 12px;
+    background: #00c000;
+    box-shadow: var(--sunken);
+}
+
+:root[data-theme="desktop 98"] div.information {
+    padding: 7px;
+    text-align: left;
+    box-shadow: inset 1px 1px #808080, inset -1px -1px white;
+    font: 12px/1.5 var(--font-system);
+    letter-spacing: normal;
+}
+
+/* Buttons and menus. Leave Monaco's own controls alone. */
+:root[data-theme="desktop 98"] :is(
+    .header-actions > button,
+    .module-group > button,
+    .module-main button:not(.script-editor *),
+    .notifications-header > button,
+    .notification-dialog-header > button,
+    .editor-tool,
+    kbd
+) {
+    border-radius: 0;
+    box-shadow: var(--raised);
+
+    &:enabled:is(:hover, :focus-visible) {
+        outline: 1px dotted black;
+        outline-offset: -5px;
+    }
+
+    &:enabled:is(:active, [aria-expanded="true"]) {
+        box-shadow: var(--sunken);
+    }
+}
+
+:root[data-theme="desktop 98"] :is(.header-panel, .notification-dialog, .editor-theme-menu) {
+    border: none;
+    padding: 4px;
+    font-size: 14px;
+}
+
+:root[data-theme="desktop 98"] .header-panel {
+    right: 0;
+}
+
+:root[data-theme="desktop 98"] :is(.notifications-header, .notification-dialog-header) > button {
+    color: black;
+    background: var(--face);
+    font: bold 15px/18px Arial, sans-serif;
+    width: 20px;
+    padding: 0;
+}
+
+:root[data-theme="desktop 98"] .theme-panel button {
+    min-height: 30px;
+}
+
+:root[data-theme="desktop 98"] :is(.theme-panel button, .notification):is(:hover, :focus-visible),
+:root[data-theme="desktop 98"] .notification:is(:hover, :focus-visible) .notification-time,
+:root[data-theme="desktop 98"] div.autocomplete > ul > li:hover {
+    color: white;
+}
+
+:root[data-theme="desktop 98"] :is(.notification-message, .notification-dialog-message, .notifications-empty, .notification-dialog pre) {
+    font-size: 13px;
+}
+
+:root[data-theme="desktop 98"] .notification-time {
+    font-size: 12px;
+}
+
+/* Settings */
+:root[data-theme="desktop 98"] .module-main:not(:has(.script-editor, .list-base, .block-list, .entity-list, .scripts-list, .debug-messages)) {
+    flex-grow: 0;
+}
+
+:root[data-theme="desktop 98"] .module-main[data-module-name]::before {
+    content: attr(data-module-name);
+    margin: calc(4px - var(--panel-padding)) calc(4px - var(--panel-padding)) 0.75em;
+    overflow-wrap: anywhere;
+}
+
+:root[data-theme="desktop 98"] :is(.description, .section-description, .field-description, .input-description, .hint, .description-tooltip) {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+:root[data-theme="desktop 98"] span.description-tooltip {
+    border: 1px solid black;
+    border-radius: 0;
+}
+
+:root[data-theme="desktop 98"] fieldset {
+    border: 2px groove white;
+}
+
+:where(:root[data-theme="desktop 98"]) div.module-main button:not(:where(.script-editor *)) {
+    padding: 5px 9px;
+    font-size: 14px;
+}
+
+:root[data-theme="desktop 98"] div.module-main button:disabled:not(.script-editor *) {
+    color: #666;
+    text-shadow: 1px 1px white;
+}
+
+:root[data-theme="desktop 98"] div.module-main :is(input[type=text], input[type=number], select, textarea):not(:where(.script-editor *)) {
+    box-sizing: border-box;
+    background-color: white;
+    color: black;
+    border: 0;
+    border-radius: 0;
+    padding: 5px 6px;
+    font-size: 14px;
+    box-shadow: var(--sunken);
+}
+
+:root[data-theme="desktop 98"] div.module-main input[type=number].w3 {
+    width: clamp(3.5em, 15vw, 4.5em);
+}
+
+:root[data-theme="desktop 98"] :is(ul.refs, ul.list-base, div.debug-messages, pre, .block-list, .entity-list, .scripts-list) {
+    background: white;
+    border: 2px inset var(--face);
+    border-radius: 0;
+}
+
+/* Expose the native checkbox so switches can also be operated with Space. */
+:root[data-theme="desktop 98"] div.switch > div.checkbox {
+    width: auto;
+    height: auto;
+}
+
+:root[data-theme="desktop 98"] div.switch > div.checkbox > label {
+    display: none;
+}
+
+:root[data-theme="desktop 98"] div.switch > label {
+    padding-left: 6px;
+}
+
+:root[data-theme="desktop 98"] div.switch > div.checkbox > input[type=checkbox],
+:root[data-theme="desktop 98"] input[type=checkbox].cb {
+    appearance: none;
+    display: inline-block;
+    box-sizing: border-box;
+    margin: 0;
+    width: 17px;
+    height: 17px;
+    position: relative;
+    vertical-align: middle;
+    background: white;
+    border: 0;
+    box-shadow: var(--sunken);
+    transition: none;
+    cursor: pointer;
+}
+
+:root[data-theme="desktop 98"] input[type=checkbox].cb:disabled {
+    background: var(--face);
+    cursor: not-allowed;
+}
+
+:root[data-theme="desktop 98"] :is(div.switch input, input.cb)[type=checkbox]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 4px;
+    height: 8px;
+    border: solid black;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+    transition: none;
+}
+
+:root[data-theme="desktop 98"] :is(div.switch input, input.cb)[type=checkbox]:checked::after {
+    opacity: 1;
+}
+
+:root[data-theme="desktop 98"] :is(div.switch input, input.cb)[type=checkbox]:focus-visible {
+    outline: 1px dotted black;
+    outline-offset: 2px;
+}
+
+:root[data-theme="desktop 98"] div.radio input[type=radio] + label::before {
+    top: 0;
+    width: 16px;
+    height: 16px;
+    box-shadow: var(--sunken);
+    transition: none;
+}
+
+:root[data-theme="desktop 98"] div.radio input[type=radio]:checked + label::before {
+    background: radial-gradient(circle, black 3px, white 4px);
+}
+
+:root[data-theme="desktop 98"] .hotbar-slots input:checked + span {
+    color: white;
+}
+
+@media (max-width: 40rem) {
+    :root[data-theme="desktop 98"] {
+        --panel-padding: 8px;
+    }
+
+    :root[data-theme="desktop 98"] div.module-main {
+        padding: var(--panel-padding);
+    }
+
+    /* Keep decimal values visible when several axes share a row. */
+    :root[data-theme="desktop 98"] div.module-main input[type=number].w3 {
+        appearance: textfield;
+        padding-inline: 4px;
+    }
+
+    :root[data-theme="desktop 98"] input[type=number].w3::-webkit-inner-spin-button {
+        appearance: none;
+    }
+
+    :root[data-theme="desktop 98"] .main-header > div.search > input {
+        max-width: none;
+    }
+
+    :root[data-theme="desktop 98"] .header-panel {
+        right: 8px;
+    }
+}
+
+@media (pointer: coarse) {
+    :root[data-theme="desktop 98"] :is(.module-group > button, .theme-panel button, .header-actions > button) {
+        min-height: 40px;
+    }
+}

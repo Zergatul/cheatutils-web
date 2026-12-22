@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/themes/dark.css" data-theme-name="Dark">
     <link rel="stylesheet" href="css/themes/glass.css" data-theme-name="Glass">
+    <link rel="stylesheet" href="css/themes/desktop-98.css" data-theme-name="Desktop 98">
 </head>
 <body>
     <div id="vue-app" v-cloak>
@@ -84,7 +85,7 @@
                 </div>
             </div>
         </div>
-        <component :is="view"></component>
+        <component :is="view" :data-module-name="module?.name"></component>
         <dialog class="notification-dialog" ref="notificationDialog" @click.self="closeNotificationDetails()">
             <div class="notification-dialog-header">
                 <span>{{ selectedNotification?.title }}</span>

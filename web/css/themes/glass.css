@@ -1,0 +1,414 @@
+/* Glass uses a fixed light field behind the page, with blur on the six
+   panels rather than a separate backdrop filter for every module. */
+:root[data-theme="glass"] {
+    color-scheme: dark;
+    --font-display: "Segoe UI", system-ui, sans-serif;
+    --font-body: var(--font-display);
+    --page-font-size: 16px;
+    --page-background: #101539;
+    --page-text: #f5f6ff;
+    --link-text: #acf0ff;
+    --focus-color: #98f7ff;
+
+    --header-background: #19225338;
+    --header-text: white;
+    --header-focus-color: var(--focus-color);
+    --search-radius: 0.85em;
+    --badge-background: #b1f5ff;
+    --badge-text: #1d2450;
+
+    --group-gap: clamp(0.6rem, 1vw, 1rem);
+    --group-background: #171f524d;
+    --group-heading: white;
+    --group-radius: 1.1em;
+    --group-padding: 0.65em;
+    --module-button-gap: 0.2em;
+    --module-button-background: #0b113d40;
+    --module-button-hover: #171d4e59;
+    --module-button-text: #fafaff;
+    --module-button-active: #a8ffe6;
+    --module-button-local-link: #a5eaff;
+    --module-button-external-link: #ffe2a5;
+    --module-button-danger: #ffb1c4;
+    --module-button-faded-opacity: 0.3;
+    --information-text: #ccd4f6;
+
+    --panel-width: 56em;
+    --panel-background: #111a44ac;
+    --panel-padding: 1.25em;
+    --panel-radius: var(--group-radius);
+    --section-gap: 1.25em;
+    --section-border: #c4d4ff66;
+    --section-radius: 0.8em;
+    --description-text: #e2e7ff;
+    --table-border: var(--section-border);
+    --identifier-text: #a6eaff;
+    --class-name-text: #ffc0df;
+    --interface-text: #ffe0a0;
+    --error-text: #ffb1c4;
+    --remove-icon: var(--error-text);
+    --remove-hover: #782e58;
+    --input-border: #c9dcff78;
+    --input-radius: 0.45em;
+    --button-background: #d1dfff29;
+    --button-hover: #c3dfff4d;
+    --button-text: white;
+    --button-radius: 0.55em;
+    --suggestion-background: #222955;
+    --suggestion-border: #737fc2;
+    --suggestion-hover: #465390;
+
+    --toggle-off: #596491;
+    --toggle-on: #117d76;
+    --toggle-thumb: #ccd4fa;
+    --toggle-thumb-active: white;
+    --hotbar-background: #101639;
+    --hotbar-slot-text: white;
+    --radio-background: #d4dcff;
+    --radio-disabled: #6874a0;
+    --checkbox-background: #14193b;
+    --checkbox-border: #91a5de;
+    --checkbox-border-hover: var(--focus-color);
+    --checkbox-disabled: #323d64;
+    --checkbox-disabled-checked: #525e84;
+
+    --popup-background: #1e2755;
+    --popup-text: var(--page-text);
+    --popup-border: #bacbff69;
+    --popup-radius: 0.9em;
+    --popup-shadow: 0 1em 3em #05072466;
+    --popup-header-background: #3c4380;
+    --popup-header-text: white;
+    --notification-background: var(--popup-background);
+    --notification-hover: #37447c;
+    --notification-details-background: var(--code-background);
+    --notification-divider: var(--section-border);
+    --notification-time: var(--information-text);
+    --dialog-backdrop: #05092aad;
+    --help-icon-background: #b6d9ff;
+    --help-icon-text: #1b2242;
+    --tooltip-background: #28325b;
+    --tooltip-text: var(--page-text);
+
+    --key-background: #394678;
+    --key-border: var(--section-border);
+    --key-text: var(--page-text);
+    --code-background: #131a40;
+    --code-text: #eff3ff;
+    --code-method: #8deafa;
+    --code-class: #b3caff;
+    --code-comment: #99eac6;
+    --log-time: #b2ccff;
+    --log-border: var(--section-border);
+}
+
+:root[data-theme="glass"] body {
+    background-image:
+        radial-gradient(ellipse 54% 70% at 4% 0%, #d775f3, transparent 82%),
+        radial-gradient(ellipse 52% 64% at 93% 0%, #15aedf, transparent 90%),
+        radial-gradient(ellipse 44% 54% at 105% 62%, #fb88bc, transparent 90%),
+        radial-gradient(ellipse 52% 62% at 54% 20%, #7872ec, transparent 86%),
+        radial-gradient(ellipse 55% 55% at 30% 113%, #2544aa, transparent),
+        linear-gradient(150deg, #542f93, #141b4a 65%, #232357);
+    background-attachment: fixed;
+}
+
+/* Keep the header menus above the frosted columns. */
+:root[data-theme="glass"] div.main-header {
+    z-index: 1;
+    gap: 0.8em;
+    min-height: 5em;
+    background-image: linear-gradient(100deg, #21184866, #0f225442);
+    box-shadow: inset 0 -1px #ffffff29;
+}
+
+:root[data-theme="glass"] div.main-header > div.title {
+    column-gap: 0.3em;
+    padding-left: 1em;
+    font-size: 1.45em;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+}
+
+:root[data-theme="glass"] div.title a {
+    text-decoration: none;
+    text-shadow: 0 2px 8px #18103740;
+}
+
+:root[data-theme="glass"] div.title a:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48em;
+}
+
+:root[data-theme="glass"] div.title a:first-child::before {
+    content: "";
+    width: 1.18em;
+    height: 1.3em;
+    background: conic-gradient(from 60deg, #88fbff, #8f9cff 16%, #e0a3ff 33%, #ffcbf7 50%, #9b8cff 67%, #dfecff 84%, #88fbff);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+:root[data-theme="glass"] div.main-header > div.search > input,
+:root[data-theme="glass"] div.header-actions > button {
+    background: #f3f7ff17;
+    border: 1px solid #ffffff42;
+    box-shadow: inset 0 1px 1px #ffffff24, 0 5px 14px #0b16451f;
+    border-radius: var(--search-radius);
+}
+
+:root[data-theme="glass"] div.main-header > div.search > input {
+    font-size: 1em;
+    max-width: 28em;
+    padding: 0.7em 1em 0.7em 2.6em;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'><circle cx='10' cy='10' r='7'/><path d='m15 15 6 6'/></svg>");
+    background-size: 1.1em;
+    background-repeat: no-repeat;
+    background-position: 0.9em center;
+}
+
+:root[data-theme="glass"] .search input:focus-visible {
+    outline: 2px solid var(--header-focus-color);
+    outline-offset: 2px;
+}
+
+:root[data-theme="glass"] .search input::placeholder {
+    color: #f2f6ffdc;
+}
+
+:root[data-theme="glass"] div.header-actions {
+    gap: 0.75em;
+}
+
+:root[data-theme="glass"] div.header-actions > button {
+    font-size: 1.2em;
+    border-radius: 0.7em;
+}
+
+:root[data-theme="glass"] div.header-actions > button:is(:hover, [aria-expanded="true"]) {
+    background-color: #ffffff36;
+}
+
+:root[data-theme="glass"] button.bell > span.notifications-count {
+    font: 700 0.72rem/1.4 var(--font-display);
+    border-radius: 1em;
+    padding: 0 0.42em;
+    right: -0.45em;
+    bottom: -0.35em;
+}
+
+:root[data-theme="glass"] div.modules {
+    grid-template-columns: repeat(var(--columns), minmax(0, 14em));
+    margin: clamp(0.65em, 1.5vw, 1.5em);
+}
+
+:root[data-theme="glass"] div.module-group,
+:root[data-theme="glass"] div.module-main {
+    border: 1px solid #ffffff42;
+    background-image: linear-gradient(140deg, #ffffff1f, #ffffff05 55%, #b5ceff13);
+    box-shadow: inset 0 1px 1px #ffffff3d, inset 0 -1px 2px #b1cdff1c, 0 12px 28px #06092f38;
+}
+
+/* Avoid creating a containing block for fixed tooltips on settings pages. */
+:root[data-theme="glass"] div.module-group {
+    backdrop-filter: blur(20px) saturate(120%);
+}
+
+:root[data-theme="glass"] div.module-group-header {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0.3em 0.2em 0.75em;
+    font-size: 1em;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 5px #0d123b66;
+}
+
+:root[data-theme="glass"] div.module-group-header::before {
+    content: "";
+    width: 1.85em;
+    height: 1.85em;
+    border-radius: 0.65em;
+    background: var(--icon) center / 64% no-repeat, linear-gradient(145deg, var(--accent), transparent 150%);
+    box-shadow: inset 0 1px 1px #ffffff70, 0 3px 9px #090f4029;
+}
+
+:root[data-theme="glass"] [data-group="automation"] {
+    --accent: #d59aff;
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 2 4 14h7l-1 8 10-12h-7z'/></svg>");
+}
+
+:root[data-theme="glass"] [data-group="esp"] {
+    --accent: #8fbeff;
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12Q12-3 22 12 12 27 2 12Z'/><circle cx='12' cy='12' r='3'/></svg>");
+}
+
+:root[data-theme="glass"] [data-group="hacks"] {
+    --accent: #ad95ff;
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h4m4 0h8M4 17h8m4 0h4'/><circle cx='10' cy='7' r='2.5'/><circle cx='14' cy='17' r='2.5'/></svg>");
+}
+
+:root[data-theme="glass"] [data-group="visuals"] {
+    --accent: #51dbed;
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5'/></svg>");
+}
+
+:root[data-theme="glass"] [data-group="scripting"] {
+    --accent: #58e5c2;
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16'/></svg>");
+}
+
+:root[data-theme="glass"] [data-group="utility"] {
+    --accent: #ff9ed8;
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='2'/><rect x='14' y='3' width='7' height='7' rx='2'/><rect x='3' y='14' width='7' height='7' rx='2'/><path d='M14 17.5h7m-3.5-3.5v7'/></svg>");
+}
+
+:root[data-theme="glass"] div.module-group > button {
+    position: relative;
+    isolation: isolate;
+    cursor: pointer;
+    padding: 0.23em 0.7em;
+    font-size: 0.9em;
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 3px #080d3666;
+    background-color: transparent;
+}
+
+/* Scale only the glass so the label stays on the same pixels throughout the transition. */
+:root[data-theme="glass"] div.module-group > button::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--module-button-background);
+    box-shadow: inset 0 1px #ffffff26, inset 0 0 0 1px #ffffff08;
+}
+
+:root[data-theme="glass"] div.module-group > button.active {
+    padding-right: 1.7em;
+    font-weight: 600;
+}
+
+:root[data-theme="glass"] div.module-group > button.active::before {
+    background-color: #08334480;
+}
+
+:root[data-theme="glass"] div.module-group > button.active::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0.75em;
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    background-color: currentColor;
+    box-shadow: 0 0 8px currentColor;
+}
+
+:root[data-theme="glass"] div.module-group > button:is(:hover, :focus-visible) {
+    z-index: 1;
+    opacity: 1;
+}
+
+:root[data-theme="glass"] div.module-group > button:is(:hover, :focus-visible)::before {
+    background-color: var(--module-button-hover);
+    box-shadow: inset 0 0 0 1px #ffffff96, inset 0 1px 8px #ffffff3d,
+                0 0 12px color-mix(in srgb, var(--accent) 45%, transparent), 0 4px 12px #11154038;
+}
+
+:root[data-theme="glass"] div.module-group > button:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 1px;
+}
+
+/* The highlight retraces its path on exit, including interrupted hovers. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :root[data-theme="glass"] div.module-group > button {
+        transition: opacity 180ms ease;
+    }
+
+    :root[data-theme="glass"] div.module-group > button::before {
+        background-image: linear-gradient(110deg, transparent 40%, #ffffff50 48%, #ffffff12 52%, transparent 58%);
+        background-size: 300% 100%;
+        background-position: 100% center;
+        transition: transform 320ms cubic-bezier(.22, .9, .3, 1),
+                    box-shadow 300ms ease, background-color 300ms ease, background-position 400ms ease-in-out;
+    }
+
+    :root[data-theme="glass"] div.module-group > button:is(:hover, :focus-visible) {
+        transition-duration: 120ms;
+    }
+
+    :root[data-theme="glass"] div.module-group > button:is(:hover, :focus-visible)::before {
+        transform: scale(1.035);
+        background-position: 0% center;
+        transition-duration: 240ms, 180ms, 180ms, 520ms;
+        transition-timing-function: cubic-bezier(.2, 1.6, .4, 1), ease, ease, ease-in-out;
+    }
+
+    :root[data-theme="glass"] div.module-group > button:active::before {
+        transform: scale(0.98);
+        transition-duration: 80ms, 80ms, 80ms, 520ms;
+    }
+}
+
+:root[data-theme="glass"] div.information {
+    font: 0.75em/1.55 var(--font-body);
+    letter-spacing: normal;
+    padding-top: 1.5em;
+    text-align: center;
+}
+
+:where(:root[data-theme="glass"]) div.module-main button {
+    padding: 0.3em 0.6em;
+}
+
+:where(:root[data-theme="glass"]) div.module-main button:disabled {
+    opacity: 0.6;
+}
+
+:where(:root[data-theme="glass"]) div.module-main input[type=number].w3 {
+    width: 4.5em;
+}
+
+:root[data-theme="glass"] div.module-main input:is([type=text], [type=number]),
+:root[data-theme="glass"] div.module-main select {
+    background-color: #151d46;
+}
+
+@media (pointer: coarse) {
+    :root[data-theme="glass"] div.module-group > button {
+        min-height: 2.75rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    :root[data-theme="glass"] div.modules {
+        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+
+    :root[data-theme="glass"] div.main-header {
+        min-height: 0;
+    }
+
+    :root[data-theme="glass"] div.main-header > div.title {
+        padding-left: 0;
+        font-size: 1.2em;
+    }
+
+    :root[data-theme="glass"] div.main-header > div.search > input {
+        max-width: none;
+    }
+
+    :root[data-theme="glass"] div.header-actions {
+        gap: 0.45em;
+    }
+}

@@ -1,12 +1,12 @@
 div.main {
     flex-grow: 1;
-    position: relative;
 }
 
 div.modules {
     display: grid;
     gap: var(--group-gap);
-    grid-template-columns: repeat(6, minmax(8em, 12em));
+    --columns: 6;
+    grid-template-columns: repeat(var(--columns), minmax(8em, 12em));
     justify-content: center;
     margin: 0.5em;
 }
@@ -68,31 +68,28 @@ div.module-group > button.faded {
 
 @media (max-width: 73rem) {
     div.modules {
-        grid-template-columns: repeat(3, minmax(8em, 12em));
+        --columns: 3;
     }
 }
 
 @media (max-width: 37rem) {
     div.modules {
-        grid-template-columns: repeat(2, minmax(8em, 12em));
+        --columns: 2;
     }
 }
 
 @media (max-width: 25rem) {
     div.modules {
-        grid-template-columns: minmax(8em, 12em);
+        --columns: 1;
     }
 }
 
 div.information {
+    margin-top: auto;
+    padding-top: 0.5em;
     color: var(--information-text);
-    position: absolute;
-    bottom: 0;
-    right: 0;
     text-align: right;
-    font-size: 0.7em;
-    font-family: var(--font-code);
-    font-weight: bold;
+    font: bold 0.8125rem/1.2 var(--font-code);
     letter-spacing: -0.03em;
-    margin: 0.5em;
+    overflow-wrap: anywhere;
 }

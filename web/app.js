@@ -22,10 +22,30 @@ const App = defineComponent({
 
         const search = ref('');
         const searchInput = ref(null);
-        const notificationsRoot = ref(null);
+        const headerActions = ref(null);
+        const openPanel = ref(null);
+        const themeToggle = ref(null);
+        const themes = Array.from(document.querySelectorAll('link[data-theme-name]'), link => ({
+            id: link.dataset.themeName.toLowerCase(),
+            name: link.dataset.themeName
+        }));
+        const currentTheme = ref(themes.find(theme => theme.id === document.documentElement.dataset.theme)?.id ?? 'classic');
+
+        const selectTheme = id => {
+            currentTheme.value = id;
+            document.documentElement.dataset.theme = id;
+            try {
+                localStorage.setItem('cheatutils.theme', id);
+            } catch {
+                // The selection still works for this page when storage is unavailable.
+            }
+            openPanel.value = null;
+            themeToggle.value.focus();
+        };
+
         const notificationDialog = ref(null);
         const selectedNotification = ref(null);
-        const notificationsOpen = ref(false);
+        const notificationsOpen = computed(() => openPanel.value === 'notifications');
         const notifications = ref([]);
         const unreadNotificationsCount = ref(0);
         let latestNotificationId = 0;
@@ -54,7 +74,7 @@ const App = defineComponent({
         });
 
         const onBellClick = () => {
-            notificationsOpen.value = !notificationsOpen.value;
+            openPanel.value = notificationsOpen.value ? null : 'notifications';
             if (notificationsOpen.value) {
                 lastReadNotificationId = latestNotificationId;
                 unreadNotificationsCount.value = 0;
@@ -118,14 +138,17 @@ const App = defineComponent({
         };
 
         const onDocumentClick = event => {
-            if (notificationsRoot.value != null && !notificationsRoot.value.contains(event.target)) {
-                notificationsOpen.value = false;
+            if (!headerActions.value.contains(event.target)) {
+                openPanel.value = null;
             }
         };
 
         const onDocumentKeyDown = event => {
             if (event.key == 'Escape') {
-                notificationsOpen.value = false;
+                if (openPanel.value === 'theme') {
+                    themeToggle.value.focus();
+                }
+                openPanel.value = null;
             }
         };
 
@@ -159,6 +182,7 @@ const App = defineComponent({
         };
 
         watch(view, async (current) => {
+            openPanel.value = null;
             if (current == main) {
                 await nextTick();
                 onFilterInput();
@@ -189,7 +213,12 @@ const App = defineComponent({
             notifications,
             notificationDialog,
             notificationsOpen,
-            notificationsRoot,
+            headerActions,
+            openPanel,
+            themeToggle,
+            themes,
+            currentTheme,
+            selectTheme,
             selectedNotification,
             unreadNotificationsCount,
             path,

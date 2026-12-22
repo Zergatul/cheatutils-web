@@ -10,26 +10,8 @@ button.bell > span.notifications-count {
 }
 
 div.notifications-panel {
-    background-color: var(--popup-background);
-    border: 0.15em solid var(--popup-border);
-    border-radius: var(--popup-radius);
-    box-shadow: var(--popup-shadow);
-    box-sizing: border-box;
-    color: var(--popup-text);
     max-height: calc(100vh - 6em);
-    overflow: hidden;
-    position: absolute;
-    right: 1.5em;
-    top: calc(100% + 0.35em);
-    width: min(24em, calc(100vw - 2em));
-    z-index: 10;
-}
-
-@media (max-width: 36rem) {
-    div.notifications-panel {
-        right: 1em;
-        top: calc(100% + 0.35em);
-    }
+    width: 24em;
 }
 
 div.notifications-header,

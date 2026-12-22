@@ -4,12 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CheatUtils</title>
+    <script>
+        // Apply the saved theme before the first paint.
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('cheatutils.theme') || 'classic';
+        } catch {
+            // Storage can be blocked by browser settings.
+        }
+    </script>
     <link rel="icon" href="/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=New+Amsterdam&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/themes/classic.css">
+    <link rel="stylesheet" href="css/themes/classic.css" data-theme-name="Classic">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/notifications.css">
@@ -17,12 +25,13 @@
     <link rel="stylesheet" href="css/controls.css">
     <link rel="stylesheet" href="css/checkbox.css">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/themes/dark.css" data-theme-name="Dark">
 </head>
 <body>
     <div id="vue-app" v-cloak>
         <div class="main-header">
             <div class="title">
-                <a href="/#">cheatutils</a>
+                <a href="/#">CheatUtils</a>
                 <template v-if="module">
                     → <a :href="'/#/' + module.path">{{ module.name }}</a>
                 </template>
@@ -34,7 +43,20 @@
                     @input="onFilterInput()"
                     @keydown="onFilterKeyDown($event)">
             </div>
-            <div class="notifications" ref="notificationsRoot">
+            <div class="header-actions" ref="headerActions">
+                <button type="button" class="theme-toggle" ref="themeToggle"
+                    title="Theme" aria-label="Theme" :aria-expanded="openPanel === 'theme'"
+                    @click="openPanel = openPanel === 'theme' ? null : 'theme'">
+                    <span aria-hidden="true">&#x1F3A8;</span>
+                </button>
+                <div class="header-panel theme-panel" role="group" aria-label="Theme" v-if="openPanel === 'theme'">
+                    <div class="theme-heading">Theme</div>
+                    <button type="button" v-for="theme in themes" :key="theme.id"
+                        :aria-pressed="theme.id === currentTheme" @click="selectTheme(theme.id)">
+                        {{ theme.name }}
+                        <span aria-hidden="true" v-if="theme.id === currentTheme">&#x2713;</span>
+                    </button>
+                </div>
                 <button class="bell" type="button"
                     aria-label="Notifications"
                     :aria-expanded="notificationsOpen"
@@ -42,10 +64,10 @@
                     <span aria-hidden="true">&#x1F514;</span>
                     <span class="notifications-count" v-if="unreadNotificationsCount > 0">{{ unreadNotificationsCount }}</span>
                 </button>
-                <div class="notifications-panel" v-if="notificationsOpen" @click.stop>
+                <div class="header-panel notifications-panel" v-if="notificationsOpen" @click.stop>
                     <div class="notifications-header">
                         <span>Notifications</span>
-                        <button type="button" aria-label="Close notifications" @click="notificationsOpen = false">&times;</button>
+                        <button type="button" aria-label="Close notifications" @click="openPanel = null">&times;</button>
                     </div>
                     <div class="notifications-list">
                         <button class="notification" type="button"

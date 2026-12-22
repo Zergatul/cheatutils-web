@@ -21,19 +21,26 @@ div.main-header > div.title {
     padding-left: 1.5em;
 }
 
+/* Let long breadcrumbs wrap before they push the header buttons off screen. */
+div.main-header > div.title:has(> a + a) {
+    flex-shrink: 1;
+}
+
 div.main-header > div.search {
     flex: 1 1 20em;
     justify-content: right;
 }
 
-div.main-header > div.notifications {
+div.main-header > div.header-actions {
     display: flex;
     flex: 0 0 auto;
     margin-left: auto;
+    gap: 0.35em;
     padding-right: 1.5em;
     position: relative;
 }
 
+button.theme-toggle,
 button.bell {
     align-items: center;
     background: none;
@@ -43,15 +50,21 @@ button.bell {
     display: flex;
     font-family: var(--font-display);
     font-size: 1.5em;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.25em 0;
     position: relative;
 }
 
+button.theme-toggle:hover,
+button.theme-toggle:focus-visible,
 button.bell:hover,
 button.bell:focus-visible {
     filter: brightness(1.1);
 }
 
+button.theme-toggle:focus-visible,
 button.bell:focus-visible {
     outline: 0.1em solid var(--header-focus-color);
     outline-offset: 0.15em;
@@ -76,7 +89,59 @@ div.main-header > div.search > input {
     width: 100%;
 }
 
-@media (max-width: 36rem) {
+div.header-panel {
+    position: absolute;
+    top: calc(100% + 0.35em);
+    right: 1.5em;
+    z-index: 10;
+    max-width: calc(100vw - 2em);
+    box-sizing: border-box;
+    background: var(--popup-background);
+    color: var(--popup-text);
+    border: 0.15em solid var(--popup-border);
+    border-radius: var(--popup-radius);
+    box-shadow: var(--popup-shadow);
+    overflow: hidden;
+}
+
+div.theme-panel {
+    width: 12em;
+    overflow-y: auto;
+    max-height: max(6em, 100dvh - 8em);
+}
+
+div.theme-heading {
+    background: var(--popup-header-background);
+    color: var(--popup-header-text);
+    font-size: 1.25em;
+    padding: 0.35em 0.6em;
+}
+
+div.theme-panel button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--notification-background);
+    color: inherit;
+    font: inherit;
+    border: 0;
+    cursor: pointer;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5em 0.75em;
+}
+
+div.theme-panel button:hover,
+div.theme-panel button:focus-visible {
+    background: var(--notification-hover);
+    outline-offset: -3px;
+}
+
+@media (max-width: 40rem) {
+    div.header-panel {
+        right: 1em;
+    }
+
     div.main-header {
         display: grid;
         gap: 0.5em;
@@ -100,7 +165,7 @@ div.main-header > div.search > input {
         padding-right: 0;
     }
 
-    div.main-header > div.notifications {
+    div.main-header > div.header-actions {
         grid-column: 2;
         grid-row: 1;
         justify-self: end;

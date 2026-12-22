@@ -1,0 +1,171 @@
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --font-display: "Segoe UI", system-ui, sans-serif;
+    --font-body: var(--font-display);
+    --page-font-size: 16px;
+    --page-background: #10151e;
+    --page-text: #e5ebf5;
+    --link-text: #8dc5ff;
+    --focus-color: #62dfc6;
+
+    --header-background: #19212e;
+    --header-text: #eef4ff;
+    --header-focus-color: var(--focus-color);
+    --search-radius: 0.45em;
+    --badge-background: #62dfc6;
+    --badge-text: #102722;
+
+    --group-gap: 0.75em;
+    --group-background: #1b2432;
+    --group-heading: #a5b9d4;
+    --group-radius: 0.75em;
+    --group-padding: 0.65em;
+    --module-button-gap: 0.2em;
+    --module-button-background: #273346;
+    --module-button-hover: #354761;
+    --module-button-text: #eef4ff;
+    --module-button-active: #6dedc9;
+    --module-button-local-link: #91c6ff;
+    --module-button-external-link: #ffcd85;
+    --module-button-danger: #ff999f;
+    --module-button-faded-opacity: 0.32;
+    --information-text: #93a5bd;
+
+    --panel-background: var(--group-background);
+    --panel-padding: 1.25em;
+    --panel-radius: var(--group-radius);
+    --section-gap: 1.25em;
+    --section-border: #657994;
+    --section-radius: 0.5em;
+    --description-text: #c2cee0;
+    --input-border: #586c88;
+    --input-radius: 0.35em;
+    --button-background: #30445e;
+    --button-hover: #425c7c;
+    --button-text: var(--page-text);
+    --button-radius: 0.4em;
+    --suggestion-background: #182231;
+    --suggestion-border: var(--section-border);
+    --suggestion-hover: var(--button-hover);
+
+    --toggle-off: #465672;
+    --toggle-on: #138166;
+    --toggle-thumb: #c2cee0;
+    --toggle-thumb-active: white;
+    --hotbar-background: #0b111b;
+    --hotbar-slot-text: white;
+    --radio-background: #c2cee0;
+    --radio-disabled: #657994;
+    --checkbox-background: #10151e;
+    --checkbox-border: #8a9ab2;
+    --checkbox-border-hover: var(--focus-color);
+    --checkbox-disabled: #283242;
+    --checkbox-disabled-checked: #546278;
+
+    --popup-background: var(--panel-background);
+    --popup-text: var(--page-text);
+    --popup-border: #41526a;
+    --popup-radius: 0.65em;
+    --popup-header-background: #2a3a50;
+    --popup-header-text: var(--header-text);
+    --notification-background: var(--panel-background);
+    --notification-hover: var(--module-button-hover);
+    --notification-details-background: var(--code-background);
+    --notification-divider: var(--popup-border);
+    --notification-time: #a5b9d4;
+    --dialog-backdrop: #040911ab;
+    --help-icon-background: #8dc5ff;
+    --help-icon-text: #10151e;
+    --tooltip-background: #26354a;
+    --tooltip-text: var(--page-text);
+
+    --key-background: #30445e;
+    --key-border: var(--section-border);
+    --key-text: var(--page-text);
+    --code-background: #101722;
+    --code-text: #d6e3f5;
+    --code-method: #75d9ed;
+    --code-class: #91baff;
+    --code-comment: #8dcc99;
+    --log-time: #94bcff;
+    --log-border: var(--section-border);
+    --editor-background: #1e1e1e;
+}
+
+:root[data-theme="dark"] .main-header {
+    box-shadow: inset 0 -1px var(--popup-border);
+}
+
+:root[data-theme="dark"] .main-header > div.title {
+    padding-left: 1em;
+    font-size: 1.5em;
+    column-gap: 0.25em;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+}
+
+:root[data-theme="dark"] .title a {
+    text-decoration: none;
+}
+
+:root[data-theme="dark"] .main-header > div.search > input {
+    background: var(--page-background);
+    border: 1px solid var(--popup-border);
+    font-size: 1em;
+    padding: 0.6em 0.9em;
+    max-width: 32em;
+}
+
+:root[data-theme="dark"] .search input::placeholder {
+    color: var(--information-text);
+}
+
+:root[data-theme="dark"] div.modules {
+    grid-template-columns: repeat(var(--columns), minmax(0, 14em));
+    margin: clamp(0.5em, 2vw, 1em);
+}
+
+:root[data-theme="dark"] div.module-group-header {
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.45em 0.6em 0.9em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+:root[data-theme="dark"] div.module-group > button {
+    font-size: 0.9em;
+    padding: 0.2em 0.7em;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+:root[data-theme="dark"] div.module-group > button.active {
+    background-color: #193f3f;
+    box-shadow: inset 3px 0 var(--module-button-active);
+}
+
+:root[data-theme="dark"] div.module-group > button.active:hover {
+    background-color: #225252;
+}
+
+:where(:root[data-theme="dark"]) div.module-main button {
+    padding: 0.3em 0.6em;
+}
+
+:root[data-theme="dark"] div.module-main input:is([type=text], [type=number]),
+:root[data-theme="dark"] div.module-main select {
+    background-color: var(--page-background);
+}
+
+@media (max-width: 40rem) {
+    :root[data-theme="dark"] .main-header > div.title {
+        padding-left: 0;
+    }
+
+    :root[data-theme="dark"] .main-header > div.search > input {
+        max-width: none;
+    }
+}

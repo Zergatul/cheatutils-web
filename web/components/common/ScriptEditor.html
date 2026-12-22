@@ -1,8 +1,43 @@
 <div class="script-editor" :class="{ fullscreen: isFullscreen }">
     <div class="script-editor-content" ref="editor"></div>
+    <div ref="themePicker" @focusout="onThemeFocusOut" @mousedown.prevent>
+        <button
+            ref="themeToggle"
+            type="button"
+            class="editor-tool editor-theme-toggle"
+            title="Editor theme"
+            aria-label="Editor theme"
+            aria-haspopup="menu"
+            :aria-expanded="themeMenuOpen"
+            @click="toggleThemeMenu()"
+            @keydown.down.prevent="toggleThemeMenu()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="1.8"
+                      d="M12 2a10 10 0 1 0 0 20c2 0 2.8-1.7 1.6-3.3-1.4-1.9-.5-3.7 1.6-3.7H17c3 0 5-2 5-5 0-4.4-4.6-8-10-8Z"/>
+                <circle cx="6.5" cy="12" r="1.4"/>
+                <circle cx="9" cy="7.5" r="1.4"/>
+                <circle cx="14" cy="6.5" r="1.4"/>
+                <circle cx="17.5" cy="10" r="1.4"/>
+            </svg>
+        </button>
+        <div v-if="themeMenuOpen" ref="themeMenu" class="editor-theme-menu" role="menu"
+             aria-label="Editor theme" @keydown="onThemeKeyDown">
+            <button v-for="theme in themeOptions" :key="theme.id"
+                    type="button" role="menuitemradio" tabindex="-1" :aria-checked="theme.id === selectedTheme"
+                    @pointermove="onThemePointerMove"
+                    @focus="previewTheme = theme.id" @click="chooseTheme(theme.id)">
+                <span class="editor-swatch" aria-hidden="true" :style="{ backgroundColor: theme.colors['editor.background'] }">
+                    <span v-for="key in ['keyword', 'method', 'string']" :key="key"
+                          :style="{ backgroundColor: '#' + theme.syntax[key] }"></span>
+                </span>
+                {{ theme.name }}
+                <span v-if="theme.id === selectedTheme" aria-hidden="true">&#x2713;</span>
+            </button>
+        </div>
+    </div>
     <button
         type="button"
-        class="fullscreen-toggle"
+        class="editor-tool fullscreen-toggle"
         :title="isFullscreen ? 'Exit full screen' : 'Full screen'"
         :aria-label="isFullscreen ? 'Exit full screen' : 'Full screen'"
         @click="toggleFullscreen()">

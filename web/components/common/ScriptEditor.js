@@ -1,6 +1,7 @@
 import * as FallbackLoader from '/fallback-loader.js'
 import * as http from '/http.js'
 import { withCss } from '/components/Loader.js'
+import { editorTheme, themeOptions, selectedTheme, previewTheme, selectTheme } from './editor-themes/index.js'
 
 const monaco = await FallbackLoader.monaco();
 
@@ -33,27 +34,6 @@ addStyleSheet('https://cdn.jsdelivr.net/npm/vscode-codicons@0.0.17/dist/codicon.
         console.error('Failed to load Codicon from local server.', error);
     });
 });
-
-let dark = null;
-
-function isDark() {
-    return dark && dark.matches;
-}
-
-function applyTheme() {
-    if (isDark()) {
-        monaco.editor.setTheme('scripting-language-dark');
-    } else {
-        monaco.editor.setTheme('scripting-language-light');
-    }
-}
-
-if (window.matchMedia) {
-    dark = window.matchMedia('(prefers-color-scheme: dark)');
-    dark.addEventListener('change', () => {
-        applyTheme();
-    });
-}
 
 const languageSettingsConstructor = (async () => {
     monaco.languages.register({ id: languageId });
@@ -309,129 +289,6 @@ const languageSettingsConstructor = (async () => {
             return await http.post('/api/code/color-strings', model.getValue());
         }
     });
-
-    monaco.editor.defineTheme('scripting-language-light', {
-        base: 'vs',
-        inherit: true,
-        colors: {},
-        rules: [{
-            token: 'KEYWORD',
-            foreground: 'AF00DB'
-        }, {
-            token: 'METHOD',
-            foreground: '795E26'
-        }, {
-            token: 'PROPERTY',
-            foreground: '19007F'
-        }, {
-            token: 'IDENTIFIER',
-            foreground: '001080'
-        }, {
-            token: 'TYPE',
-            foreground: '267F99'
-        }, {
-            token: 'BRACKET'
-        }, {
-            token: 'SEPARATOR',
-            foreground: '000000'
-        }, {
-            token: 'OPERATOR',
-            foreground: '000000'
-        },{
-            token: 'NUMBER',
-            foreground: '098658'
-        }, {
-            token: 'STRING',
-            foreground: 'A31515'
-        }, {
-            token: 'COMMENT',
-            foreground: '008000'
-        }, {
-            token: 'KEYWORD.PREDEFINED_TYPE',
-            foreground: '0000FF'
-        }, {
-            token: 'KEYWORD.ASYNC',
-            foreground: '0000FF'
-        }, {
-            token: 'KEYWORD.OPERATOR_LIKE',
-            foreground: '0000FF'
-        }, {
-            token: 'KEYWORD.VALUE',
-            foreground: '0000FF'
-        }, {
-            token: 'IDENTIFIER.EXTERNAL',
-            fontStyle: 'underline'
-        }, {
-            token: 'IDENTIFIER.STATIC',
-            fontStyle: 'bold'
-        }, {
-            token: 'IDENTIFIER.FUNCTION',
-            fontStyle: 'italic'
-        }]
-    });
-
-    monaco.editor.defineTheme('scripting-language-dark', {
-        base: 'vs-dark',
-        inherit: true,
-        colors: {},
-        rules: [{
-            token: 'KEYWORD',
-            foreground: 'C586C0'
-        }, {
-            token: 'METHOD',
-            foreground: 'CBDBAB'
-        }, {
-            token: 'PROPERTY',
-            foreground: 'DBCBAB'
-        }, {
-            token: 'IDENTIFIER',
-            foreground: 'DCDCAA'
-        }, {
-            token: 'TYPE',
-            foreground: '4EC9B0'
-        }, {
-            token: 'BRACKET'
-        }, {
-            token: 'SEPARATOR',
-            foreground: 'D4D4D4'
-        }, {
-            token: 'OPERATOR',
-            foreground: 'D4D4D4'
-        },{
-            token: 'NUMBER',
-            foreground: 'B5CEA8'
-        }, {
-            token: 'STRING',
-            foreground: 'CE9178'
-        }, {
-            token: 'COMMENT',
-            foreground: '6A9955'
-        }, {
-            token: 'KEYWORD.PREDEFINED_TYPE',
-            foreground: '569CD6'
-        }, {
-            token: 'KEYWORD.ASYNC',
-            foreground: '569CD6'
-        }, {
-            token: 'KEYWORD.OPERATOR_LIKE',
-            foreground: '569CD6'
-        }, {
-            token: 'KEYWORD.VALUE',
-            foreground: '569CD6'
-        }, {
-            token: 'IDENTIFIER.EXTERNAL',
-            fontStyle: 'underline'
-        }, {
-            token: 'IDENTIFIER.STATIC',
-            fontStyle: 'bold'
-        }, {
-            token: 'IDENTIFIER.FUNCTION',
-            fontStyle: 'italic'
-        }],
-    });
-
-    applyTheme();
-
 })();
 
 export function createComponent(template) {
@@ -442,8 +299,12 @@ export function createComponent(template) {
             'type'
         ],
         emits: ['update:modelValue'],
+        setup() {
+            return { themeOptions, selectedTheme, previewTheme };
+        },
         data() {
             return {
+                themeMenuOpen: false,
                 isFullscreen: false
             };
         },
@@ -473,7 +334,8 @@ export function createComponent(template) {
                 suggest: {
                     showStatusBar: true
                 },
-                ...settings
+                ...settings,
+                theme: editorTheme.value
             });
             this.editor.onDidBlurEditorWidget(() => {
                 this.$emit('update:modelValue', this.editor.getModel().getValue());
@@ -483,6 +345,9 @@ export function createComponent(template) {
                 model: this.editor.getModel(),
                 type: this.type
             });
+        },
+        beforeUnmount() {
+            this.closeThemeMenu();
         },
         unmounted() {
             document.body.classList.remove('script-editor-fullscreen');
@@ -495,6 +360,68 @@ export function createComponent(template) {
             }
         },
         methods: {
+            toggleThemeMenu() {
+                if (this.themeMenuOpen) {
+                    this.closeThemeMenu();
+                    return;
+                }
+                this.themeMenuOpen = true;
+                document.addEventListener('pointerdown', this.onOutsidePointer, true);
+                this.$nextTick(() => {
+                    this.$refs.themeMenu?.querySelector('[aria-checked="true"]').focus();
+                });
+            },
+            onOutsidePointer(event) {
+                if (!this.$refs.themePicker.contains(event.target)) {
+                    this.closeThemeMenu();
+                }
+            },
+            closeThemeMenu() {
+                if (this.themeMenuOpen) {
+                    this.themeMenuOpen = false;
+                    this.previewTheme = null;
+                    document.removeEventListener('pointerdown', this.onOutsidePointer, true);
+                }
+            },
+            onThemeFocusOut(event) {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                    this.closeThemeMenu();
+                }
+            },
+            onThemePointerMove(event) {
+                if (event.pointerType === 'mouse' && event.currentTarget !== document.activeElement) {
+                    event.currentTarget.focus({ preventScroll: true });
+                }
+            },
+            onThemeKeyDown(event) {
+                const menu = this.$refs.themeMenu;
+                switch (event.key) {
+                    case 'ArrowDown':
+                        (event.target.nextElementSibling ?? menu.firstElementChild).focus();
+                        break;
+                    case 'ArrowUp':
+                        (event.target.previousElementSibling ?? menu.lastElementChild).focus();
+                        break;
+                    case 'Home':
+                        menu.firstElementChild.focus();
+                        break;
+                    case 'End':
+                        menu.lastElementChild.focus();
+                        break;
+                    case 'Escape':
+                        this.closeThemeMenu();
+                        this.$refs.themeToggle.focus();
+                        break;
+                    default: return;
+                }
+                event.preventDefault();
+                event.stopPropagation();
+            },
+            chooseTheme(id) {
+                selectTheme(id);
+                this.closeThemeMenu();
+                this.editor?.focus();
+            },
             toggleFullscreen() {
                 this.isFullscreen = !this.isFullscreen;
                 document.body.classList.toggle('script-editor-fullscreen', this.isFullscreen);

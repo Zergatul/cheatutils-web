@@ -1,0 +1,625 @@
+/* Cyberpunk */
+:root[data-theme="cyberpunk"] {
+    color-scheme: dark;
+    --yellow: #f8ee32;
+    --cyan: #40f3ff;
+    --black: #070b13;
+    --steel: #142130;
+    --line: #30495d;
+    --display: "Arial Black", "Segoe UI", system-ui, sans-serif;
+    --stripes: repeating-linear-gradient(115deg, currentColor 0 3px, transparent 3px 6px);
+
+    --font-display: "Segoe UI", system-ui, sans-serif;
+    --font-body: var(--font-display);
+    --font-code: Consolas, monospace;
+    --page-font-size: 16px;
+    --page-background: var(--black);
+    --page-text: #e1edf8;
+    --link-text: var(--cyan);
+    --focus-color: var(--yellow);
+
+    --header-background: #0b121f;
+    --header-text: var(--cyan);
+    --header-focus-color: var(--yellow);
+    --search-radius: 0;
+    --badge-background: #ff507b;
+    --badge-text: var(--black);
+
+    --group-gap: clamp(12px, 1.2vw, 22px);
+    --group-background: #0d1521;
+    --group-heading: var(--black);
+    --group-radius: 0;
+    --group-padding: 0 5px 10px;
+    --module-button-gap: 2px;
+    --module-button-background: #141f2e;
+    --module-button-hover: #173947;
+    --module-button-text: #d0deee;
+    --module-button-active: var(--cyan);
+    --module-button-local-link: #81c0ff;
+    --module-button-external-link: #cdb5ff;
+    --module-button-danger: #ff7194;
+    --module-button-faded-opacity: 0.3;
+    --information-text: #98b1c9;
+
+    --panel-width: 56em;
+    --panel-background: #101a28;
+    --panel-radius: 0;
+    --panel-padding: 1.25em;
+    --section-gap: 1.25em;
+    --section-border: #3c566b;
+    --section-radius: 0;
+    --description-text: #b3c6db;
+    --table-border: var(--line);
+    --identifier-text: var(--cyan);
+    --class-name-text: #e3aaff;
+    --interface-text: var(--yellow);
+    --error-text: var(--module-button-danger);
+    --remove-icon: var(--error-text);
+    --remove-hover: #572439;
+    --input-border: #52748a;
+    --input-radius: 0;
+    --button-background: var(--yellow);
+    --button-hover: var(--cyan);
+    --button-text: var(--black);
+    --button-radius: 0;
+    --suggestion-background: var(--black);
+    --suggestion-border: var(--input-border);
+    --suggestion-hover: var(--module-button-hover);
+
+    --toggle-off: #425569;
+    --toggle-on: var(--cyan);
+    --toggle-thumb: #bfcedd;
+    --toggle-thumb-active: var(--black);
+    --hotbar-background: var(--black);
+    --hotbar-slot-text: var(--page-text);
+    --radio-background: var(--black);
+    --radio-disabled: var(--toggle-off);
+    --checkbox-background: var(--black);
+    --checkbox-border: var(--input-border);
+    --checkbox-border-hover: var(--cyan);
+    --checkbox-mark: var(--black);
+    --checkbox-disabled: var(--steel);
+    --checkbox-disabled-checked: var(--input-border);
+    --checkbox-radius: 0;
+
+    --popup-background: var(--steel);
+    --popup-text: var(--page-text);
+    --popup-border: var(--cyan);
+    --popup-radius: 0;
+    --popup-shadow: 0 10px 28px #000a, 0 0 12px #40f3ff22;
+    --popup-header-background: var(--cyan);
+    --popup-header-text: var(--black);
+    --notification-background: var(--panel-background);
+    --notification-hover: var(--module-button-hover);
+    --notification-details-background: var(--black);
+    --notification-divider: var(--line);
+    --notification-time: var(--information-text);
+    --dialog-backdrop: #030711b3;
+    --dialog-shadow: var(--popup-shadow);
+    --help-icon-background: var(--cyan);
+    --help-icon-text: var(--black);
+    --tooltip-background: var(--steel);
+    --tooltip-text: var(--page-text);
+    --tooltip-shadow: var(--popup-shadow);
+
+    --key-background: var(--black);
+    --key-border: var(--input-border);
+    --key-text: var(--cyan);
+    --code-background: var(--black);
+    --code-text: var(--page-text);
+    --code-method: var(--cyan);
+    --code-class: var(--class-name-text);
+    --code-comment: #90cda6;
+    --log-time: var(--yellow);
+    --log-border: var(--line);
+}
+
+:root[data-theme="cyberpunk"] body {
+    background-image:
+        linear-gradient(#70baff09 1px, transparent 1px),
+        linear-gradient(90deg, #70baff09 1px, transparent 1px),
+        radial-gradient(ellipse at 65% 0%, #10334a88, transparent 70%);
+    background-size: 32px 32px, 32px 32px, 100% 55em;
+    background-repeat: repeat, repeat, no-repeat;
+}
+
+/* Header */
+:root[data-theme="cyberpunk"] div.main-header {
+    min-height: 0;
+    padding: 0.55em var(--group-gap);
+    border-bottom: 1px solid var(--line);
+    background-image: linear-gradient(100deg, #152437, transparent 60%);
+}
+
+:root[data-theme="cyberpunk"] .main-header > div.title {
+    padding: 0;
+    column-gap: 0.55em;
+    font: bold 1.1em/1.5 var(--font-display);
+}
+
+:root[data-theme="cyberpunk"] .title a:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--yellow);
+    font: italic 900 1.5em/1.2 var(--display);
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    padding-right: 0.15em;
+}
+
+:root[data-theme="cyberpunk"] .title a:first-child::before {
+    content: "";
+    width: 1.4em;
+    height: 1.25em;
+    background: currentColor;
+    clip-path: polygon(23% 0, 100% 0, 88% 30%, 44% 30%, 39% 43%, 81% 43%, 13% 100%, 30% 65%, 0 65%);
+}
+
+:root[data-theme="cyberpunk"] .title a:not(:hover) {
+    text-decoration: none;
+}
+
+:root[data-theme="cyberpunk"] .main-header > div.search > input {
+    max-width: 24em;
+    font: 15px/1.4 var(--font-code);
+    padding: 0.55em 0.75em 0.55em 2.6em;
+    color: var(--page-text);
+    caret-color: var(--cyan);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--cyan);
+    background: var(--black) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2340f3ff' stroke-width='2'><circle cx='10' cy='10' r='7'/><path d='m15 15 7 7'/></svg>") 0.65em center / 1.2em no-repeat;
+}
+
+:root[data-theme="cyberpunk"] .search input::placeholder {
+    color: var(--information-text);
+}
+
+:root[data-theme="cyberpunk"] .main-header > div.search > input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 10px #40f3ff33;
+}
+
+:root[data-theme="cyberpunk"] .main-header > div.header-actions {
+    padding-right: 0;
+}
+
+:root[data-theme="cyberpunk"] .header-actions > button {
+    background: var(--steel);
+    border: 1px solid var(--line);
+}
+
+:root[data-theme="cyberpunk"] .header-actions > button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: var(--yellow);
+    border-color: currentColor;
+    filter: none;
+}
+
+:root[data-theme="cyberpunk"] .header-actions > button > span[aria-hidden] {
+    font-size: 0;
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+}
+
+:root[data-theme="cyberpunk"] .theme-toggle > span {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'><path d='M12 2a10 10 0 1 0 0 20c3 0 1-3 1-5 0-4 9 1 9-7 0-4-5-8-10-8ZM6 12h2M8 7.5h2M13 6.5h2M16 10h2'/></svg>");
+}
+
+:root[data-theme="cyberpunk"] .bell > span[aria-hidden] {
+    mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'><path d='M3 17h18l-3-4V8l-4-4h-4L6 8v5Zm6 4h6M12 1v3'/></svg>");
+}
+
+:root[data-theme="cyberpunk"] button.bell > span.notifications-count {
+    right: -3px;
+    bottom: -3px;
+    border-radius: 0;
+    padding-inline: 0.3em;
+    font: bold 13px/1.3 var(--font-code);
+}
+
+/* Category glyphs */
+:root[data-theme="cyberpunk"] [data-group="automation"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='bevel'><path d='M8 2h8v3l3 2 3-1v12l-3-1-3 2v3H8v-3l-3-2-3 1V6l3 1 3-2z M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0'/></svg>");
+}
+
+:root[data-theme="cyberpunk"] [data-group="esp"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='bevel'><path d='M2 8V3h5m10 0h5v5M2 16v5h5m10 0h5v-5M3 12l6-5h6l6 5-6 5H9zM11 12h2'/></svg>");
+}
+
+:root[data-theme="cyberpunk"] [data-group="hacks"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='bevel'><path d='M7 3h10l5 5v7l-5 2v4H7v-4l-5-2V8zM6 10l4 2H6zm12 0-4 2h4zM10 18v3m4-3v3'/></svg>");
+}
+
+:root[data-theme="cyberpunk"] [data-group="visuals"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='bevel'><path d='M2 5h20v13H2zM7 22h10M12 18v4M6 14l4-5 4 4 4-5'/></svg>");
+}
+
+:root[data-theme="cyberpunk"] [data-group="scripting"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='bevel'><path d='M8 6l-6 6 6 6m8-12 6 6-6 6M14 2l-4 20'/></svg>");
+}
+
+:root[data-theme="cyberpunk"] [data-group="utility"] {
+    --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='bevel'><path d='M21 6v5l-4 4h-5l-7 7-3-3 7-7V7l4-4h5l-5 5 3 3z'/></svg>");
+}
+
+/* Module browser */
+:root[data-theme="cyberpunk"] div.modules {
+    grid-template-columns: repeat(var(--columns), minmax(0, 14em));
+    margin: calc(1.5 * var(--group-gap)) var(--group-gap);
+    align-items: start;
+}
+
+:root[data-theme="cyberpunk"] div.module-group {
+    --cut: 13px;
+    container-type: inline-size;
+    position: relative;
+    border: 1px solid var(--line);
+    border-top: 0;
+    background-image: linear-gradient(135deg, transparent 47%, var(--line) 48% 54%, transparent 55%);
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    background-size: var(--cut) var(--cut);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+:root[data-theme="cyberpunk"] .module-group::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 6px;
+    width: 32px;
+    height: 2px;
+    background: var(--input-border);
+    box-shadow: 36px 0 var(--input-border);
+}
+
+:root[data-theme="cyberpunk"] .module-group-header,
+:root[data-theme="cyberpunk"] .module-main[data-module-name]::before {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--black);
+    background: var(--yellow) var(--icon) 0.65em center / 1.35em no-repeat;
+    padding: 0.68em 1em 0.68em 2.5em;
+    text-align: left;
+    font: 900 15px/1.25 var(--display);
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+:root[data-theme="cyberpunk"] .module-group-header {
+    margin: 0 -6px 4px;
+}
+
+:root[data-theme="cyberpunk"] .module-group-header::after {
+    content: "";
+    width: 21px;
+    height: 14px;
+    background: var(--stripes);
+}
+
+@container (max-width: 182px) {
+    :root[data-theme="cyberpunk"] .module-group-header {
+        font-size: 13px;
+        padding-right: 0.4em;
+    }
+
+    :root[data-theme="cyberpunk"] .module-group-header::after {
+        display: none;
+    }
+}
+
+:root[data-theme="cyberpunk"] div.module-group > button {
+    position: relative;
+    isolation: isolate;
+    padding: 0.41em 0.55em 0.41em 0.85em;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font: 500 14px/1.35 var(--font-body);
+    cursor: pointer;
+    box-shadow: inset 2px 0 var(--line);
+}
+
+:root[data-theme="cyberpunk"] div.module-group > button.active {
+    padding-right: 1.8em;
+    font-weight: 700;
+    background-color: #10303e;
+    box-shadow: inset 3px 0 currentColor;
+}
+
+:root[data-theme="cyberpunk"] .module-group > button.active::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 5px);
+    right: 7px;
+    width: 12px;
+    height: 10px;
+    background: var(--stripes);
+}
+
+/* Reserve yellow for search matches while cyan still indicates enabled modules. */
+:root[data-theme="cyberpunk"] .modules:has(button.faded) {
+    & :is(.module-group-header, .information) {
+        opacity: 0.52;
+        filter: grayscale(1);
+    }
+
+    & button.faded:not(:hover, :focus-visible) {
+        filter: grayscale(1);
+    }
+
+    & .module-group > button:not(.faded) {
+        box-shadow: inset 5px 0 var(--yellow), inset 0 0 0 1px #f8ee3299;
+    }
+}
+
+/* The two rails and the scanner travel behind the stationary label. */
+:root[data-theme="cyberpunk"] .module-group > button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(var(--cyan), var(--cyan)) left top / 0 1px,
+        linear-gradient(var(--cyan), var(--cyan)) right bottom / 0 1px,
+        linear-gradient(105deg, transparent 20%, #40f3ff33 47%, #40f3ff99 49%, transparent 51%) -100% center / 50% 100%;
+    background-repeat: no-repeat;
+}
+
+:root[data-theme="cyberpunk"] div.module-group > button:is(:hover, :focus-visible, :active) {
+    background-color: var(--module-button-hover);
+    box-shadow: inset 3px 0 var(--cyan), inset -3px 0 var(--cyan);
+    opacity: 1;
+
+    &::before {
+        background-size: 100% 1px, 100% 1px, 50% 100%;
+        background-position: left top, right bottom, 200% center;
+    }
+}
+
+:root[data-theme="cyberpunk"] div.module-group > button:active {
+    background-color: var(--cyan);
+    color: var(--black);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root[data-theme="cyberpunk"] .module-group > button {
+        transition: background-color 180ms, box-shadow 180ms;
+    }
+
+    :root[data-theme="cyberpunk"] .module-group > button::before {
+        transition: background-size 240ms ease-out, background-position 320ms ease-in-out;
+    }
+
+    :root[data-theme="cyberpunk"] .module-group > button:is(:hover, :focus-visible)::before {
+        transition-duration: 260ms, 520ms;
+    }
+}
+
+:root[data-theme="cyberpunk"] div.information {
+    border-top: 1px solid var(--line);
+    padding: 0.7em;
+    margin-top: 0.3em;
+    letter-spacing: normal;
+    text-align: left;
+    font: 13px/1.5 var(--font-code);
+}
+
+/* Settings */
+:root[data-theme="cyberpunk"] div.module-main {
+    box-sizing: border-box;
+    max-width: calc(100% - 2 * var(--group-gap));
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--yellow);
+    box-shadow: 0 10px 32px #0006;
+}
+
+:root[data-theme="cyberpunk"] .module-main:not(:has(.script-editor, .list-base, .block-list, .entity-list, .scripts-list, .debug-messages)) {
+    flex-grow: 0;
+}
+
+:root[data-theme="cyberpunk"] .module-main[data-module-name]::before {
+    content: attr(data-module-name);
+    align-self: flex-start;
+    margin: -1px 0 1em;
+    padding-right: 2.1em;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 1.25em) 100%, 0 100%);
+    overflow-wrap: anywhere;
+}
+
+:root[data-theme="cyberpunk"] :is(.description, .section-description, .field-description, .input-description, .hint, .description-tooltip) {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+:root[data-theme="cyberpunk"] :is(fieldset, ul.refs, ul.list-base, .debug-messages, .block-list, .entity-list, .scripts-list, .header-panel, .notification-dialog, .description-tooltip) {
+    border-width: 1px;
+}
+
+:root[data-theme="cyberpunk"] legend {
+    color: var(--cyan);
+    font-weight: 600;
+}
+
+:root[data-theme="cyberpunk"] :is(.theme-heading, .notifications-header, .notification-dialog-header) {
+    font: 900 15px/1.4 var(--display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.6em 0.8em;
+}
+
+:root[data-theme="cyberpunk"] .header-panel {
+    right: 0;
+}
+
+:root[data-theme="cyberpunk"] .theme-panel button {
+    font-size: 15px;
+    padding-inline: 1em;
+}
+
+:root[data-theme="cyberpunk"] .theme-panel button[aria-pressed="true"] {
+    font-weight: 600;
+    color: var(--yellow);
+}
+
+:root[data-theme="cyberpunk"] :is(.notification-message, .notification-dialog-message, .notifications-empty, .notification-dialog pre) {
+    font-size: 14px;
+}
+
+:root[data-theme="cyberpunk"] .notification-time {
+    font-size: 12px;
+}
+
+/* Controls */
+:where(:root[data-theme="cyberpunk"]) div.module-main button:not(:where(.script-editor *)) {
+    padding: 0.4em 0.85em;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+
+:root[data-theme="cyberpunk"] div.module-main button:disabled:not(.script-editor *) {
+    opacity: 0.55;
+}
+
+:root[data-theme="cyberpunk"] .scripts-list button {
+    min-width: max-content;
+}
+
+:root[data-theme="cyberpunk"] .crystal-aura-targets > li.new {
+    color: var(--button-text);
+}
+
+:root[data-theme="cyberpunk"] div.module-main :is(input[type=text], input[type=number], select, textarea):not(.script-editor *) {
+    box-sizing: border-box;
+    background-color: var(--black);
+    color: var(--page-text);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    padding: 0.35em 0.45em;
+    font-size: 14px;
+}
+
+:root[data-theme="cyberpunk"] div.module-main input[type=number].w3 {
+    width: clamp(3.5em, 15vw, 4.5em);
+}
+
+:root[data-theme="cyberpunk"] div.switch {
+    --height: 1.1em;
+    --padding: 3px;
+    --delay: 160ms;
+}
+
+:root[data-theme="cyberpunk"] div.switch > div.checkbox > label,
+:root[data-theme="cyberpunk"] div.switch > div.checkbox > label::after {
+    border-radius: 0;
+}
+
+:root[data-theme="cyberpunk"] div.switch > label {
+    padding-left: 0.5em;
+}
+
+/* Retain keyboard access while the label paints the switch. */
+:root[data-theme="cyberpunk"] div.switch > div.checkbox {
+    position: relative;
+}
+
+:root[data-theme="cyberpunk"] div.switch > div.checkbox > input[type=checkbox] {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+}
+
+:root[data-theme="cyberpunk"] div.radio input[type=radio] + label::before {
+    top: 0;
+    width: 1em;
+    height: 1em;
+    border: 1px solid var(--input-border);
+}
+
+:root[data-theme="cyberpunk"] div.radio input[type=radio]:checked + label::before {
+    box-shadow: inset 0 0 0 3px var(--black);
+}
+
+:root[data-theme="cyberpunk"] .hotbar-slots input:checked + span {
+    color: var(--black);
+}
+
+:root[data-theme="cyberpunk"] :is(.switch input:focus-visible + label, input.cb:focus-visible) {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+:root[data-theme="cyberpunk"] :is(.module-group, .header-panel, .module-main) button:focus-visible:not(.script-editor *) {
+    outline: 2px solid var(--yellow);
+    outline-offset: -3px;
+}
+
+:root[data-theme="cyberpunk"] .module-main button:focus-visible:not(.script-editor *) {
+    outline-color: var(--black);
+}
+
+@media (max-width: 40rem) {
+    :root[data-theme="cyberpunk"] {
+        --group-gap: 8px;
+    }
+
+    :root[data-theme="cyberpunk"] div.main-header {
+        gap: 0.4em;
+        padding: 0.45em 0.65em 0.7em;
+    }
+
+    :root[data-theme="cyberpunk"] .main-header > div.title {
+        font-size: 14px;
+    }
+
+    :root[data-theme="cyberpunk"] .main-header > div.search > input {
+        max-width: none;
+        font-size: 1em;
+    }
+
+    :root[data-theme="cyberpunk"] .header-panel {
+        right: 0.75em;
+    }
+
+    :root[data-theme="cyberpunk"] div.module-main input[type=number].w3 {
+        appearance: textfield;
+        padding-inline: 3px;
+    }
+
+    :root[data-theme="cyberpunk"] input[type=number].w3::-webkit-inner-spin-button {
+        appearance: none;
+    }
+}
+
+@media (min-width: 22rem) and (max-width: 25rem) {
+    :root[data-theme="cyberpunk"] div.modules {
+        --columns: 2;
+    }
+}
+
+@media (pointer: coarse) {
+    :root[data-theme="cyberpunk"] div.module-group > button {
+        min-height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-theme="cyberpunk"] div.switch {
+        --delay: 0s;
+    }
+
+    :root[data-theme="cyberpunk"] div.radio input[type=radio] + label::before,
+    :root[data-theme="cyberpunk"] input[type=checkbox].cb,
+    :root[data-theme="cyberpunk"] input[type=checkbox].cb::after {
+        transition: none;
+    }
+}

@@ -380,6 +380,7 @@
 }
 
 :root[data-theme="glass"] div.module-main input:is([type=text], [type=number]),
+:root[data-theme="glass"] div.module-main textarea:not(:where(.script-editor *)),
 :root[data-theme="glass"] div.module-main select {
     background-color: #151d46;
 }

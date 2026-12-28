@@ -172,6 +172,7 @@
 }
 
 :root[data-theme="dark"] div.module-main input:is([type=text], [type=number]),
+:root[data-theme="dark"] div.module-main textarea:not(:where(.script-editor *)),
 :root[data-theme="dark"] div.module-main select {
     background-color: var(--page-background);
 }

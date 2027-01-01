@@ -226,7 +226,7 @@ const languageSettingsConstructor = (async () => {
     });
 
     monaco.languages.registerCompletionItemProvider(languageId, {
-        triggerCharacters: ['.', '#'],
+        triggerCharacters: ['.', '#', ':'],
         async provideCompletionItems(model, position, context, token) {
             const suggestions = await http.post('/api/code/completion', {
                 code: model.getValue(),
